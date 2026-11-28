@@ -13,3 +13,12 @@ tqdm>=4.66
 xgboost>=2.0
 shap>=0.44
 optuna>=3.5
+# Deep learning (Capstone operational path). Colab ships this preinstalled.
+tensorflow>=2.16
+# Phase 04 application layer (API, dashboard, tests)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+pydantic>=2.6
+streamlit>=1.33
+requests>=2.31

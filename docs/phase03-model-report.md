@@ -183,7 +183,7 @@ All models serialize to `models/`:
 - PyTorch Autoencoder + LSTM for Agent 1 sequence detection
 - FastAPI orchestrator service with ingest, correlate, retrieve endpoints
 - Streamlit operator dashboard with the ATT&CK + framework heatmap
-- Red team dry run: Robert attacks, Cesar defends; swap on pass 2
+- Red team dry run: team members rotate attacker and defender roles across passes
 - 10-minute scripted demo video
 
 ## 7. Sources

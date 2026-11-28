@@ -1,12 +1,16 @@
 """
-Phase 03 orchestrator pipeline.
+TerraModel orchestrator pipeline (deep-learning operational path).
 
-Runs the Phase 03 supervised Agent 1 and Agent 3 models on the test set,
-scores Agent 2 on the full advisory set, correlates alerts, maps each to
-MITRE ATT&CK for ICS, and enriches with NIST CSF 2.0 / IEC 62443 /
-NIST SP 800-82 Rev. 3 / MITRE D3FEND controls.
+Runs the trained neural-net Agent 1 and Agent 3 on the test set, loads the
+KEV-labeled Agent 2 ranker, correlates alerts, maps each to MITRE ATT&CK for
+ICS, and enriches with NIST CSF 2.0 / IEC 62443 / NIST SP 800-82 Rev. 3 /
+MITRE D3FEND controls.
 
-Produces one consolidated alerts file: reports/phase03/consolidated_alerts.json
+Honest alerting: an alert fires on the model score alone (score >= threshold),
+not on the ground-truth label. False positives are counted and reported, so the
+consolidated output shows real precision instead of a pre-filtered success story.
+
+Produces: reports/phase03/consolidated_alerts.json
 """
 from __future__ import annotations
 
@@ -18,21 +22,53 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from agents.agent1_anomaly.dl_detector import FEATURE_COLS as A1_FEATURES
+from agents.agent3_integrity.dl_detector import FEATURE_COLS as A3_FEATURES
+from agents.dl_common import predict_proba
 from agents.orchestrator.attack_mapper import (
-    AGENT1_RULES, AGENT3_RULES, load_techniques, map_agent1_event, map_agent3_event,
+    load_techniques, map_agent1_event, map_agent3_event,
 )
 from agents.orchestrator.framework_mapper import enrich_event
 
-A1_FEATURES = [
-    "pkt_count", "pkt_size_mean", "pkt_size_std", "inter_arrival_mean_ms",
-    "unique_src_ips", "unique_dst_ips",
-    "frac_modbus_tcp", "frac_ethernet_ip", "frac_profinet", "frac_http", "frac_other",
-    "proto_entropy", "size_cv", "src_dst_ratio", "pkt_count_deviation",
-]
-A3_FEATURES = [
-    "mean_dev", "max_dev", "std_dev", "torque_var",
-    "timing_jitter", "nonprimary_src_frac", "cmd_entropy",
-]
+THRESHOLD = 0.5
+
+
+def load_keras(path: Path):
+    from tensorflow import keras
+    return keras.models.load_model(path)
+
+
+def score_agent(detector_name, model_path, scaler_path, test_path, feature_cols):
+    model = load_keras(model_path)
+    bundle = joblib.load(scaler_path)
+    df = pd.read_parquet(test_path)
+    proba = predict_proba(model, bundle["scaler"], df[feature_cols].values)
+    df = df.copy()
+    df["alert_score"] = proba
+    return df
+
+
+def build_alerts(df, detector_name, mapper, techniques, cap=50):
+    """Fire on score alone. Return (alerts, fired_count, true_pos, false_pos)."""
+    fired = df[df["alert_score"] >= THRESHOLD]
+    true_pos = int((fired["is_attack"] == 1).sum())
+    false_pos = int((fired["is_attack"] == 0).sum())
+
+    alerts = []
+    for row in fired.head(cap).to_dict(orient="records"):
+        attack_hits = mapper(row, techniques)
+        if not attack_hits:
+            continue
+        enriched = enrich_event(attack_hits)
+        alerts.append({
+            "detector": detector_name,
+            "alert_score": round(float(row["alert_score"]), 4),
+            "is_true_positive": bool(row["is_attack"] == 1),
+            "ground_truth_attack_class": row.get("attack_class", "unknown"),
+            "scenario_id": int(row["scenario_id"]) if "scenario_id" in row else -1,
+            "attack_mappings": enriched,
+        })
+    return alerts, len(fired), true_pos, false_pos
 
 
 def main():
@@ -44,72 +80,67 @@ def main():
 
     techniques = load_techniques()
 
-    # Agent 1: XGBoost
-    a1_bundle = joblib.load(models_dir / "agent1_xgb.joblib")
-    a1_test = pd.read_parquet(proc / "agent1_test.parquet")
-    a1_X = a1_test[A1_FEATURES].values
-    a1_proba = a1_bundle.predict_proba(a1_X)[:, 1]
-    a1_test["alert_score"] = a1_proba
+    # Agent 1: neural net on augmented (network + honest PLC) test set
+    a1 = score_agent("agent1_neural_net",
+                     models_dir / "agent1_dl.keras",
+                     models_dir / "agent1_dl_scaler.joblib",
+                     proc / "agent1_test.parquet",
+                     A1_FEATURES)
+    a1_alerts, a1_fired, a1_tp, a1_fp = build_alerts(
+        a1, "agent1_neural_net", map_agent1_event, techniques)
 
-    # Agent 3: Random Forest (champion)
-    a3_bundle = joblib.load(models_dir / "agent3_rf.joblib")
-    a3_test = pd.read_parquet(proc / "agent3_test.parquet")
-    a3_X = a3_test[A3_FEATURES].values
-    a3_proba = a3_bundle.predict_proba(a3_X)[:, 1]
-    a3_test["alert_score"] = a3_proba
+    # Agent 3: neural net on robot-integrity test set
+    a3 = score_agent("agent3_neural_net",
+                     models_dir / "agent3_dl.keras",
+                     models_dir / "agent3_dl_scaler.joblib",
+                     proc / "agent3_test.parquet",
+                     A3_FEATURES)
+    a3_alerts, a3_fired, a3_tp, a3_fp = build_alerts(
+        a3, "agent3_neural_net", map_agent3_event, techniques)
 
-    # Agent 2: learned ranker
-    a2_bundle = joblib.load(models_dir / "agent2_logistic.joblib")
-    agent2_report_path = reports_dir / "agent2_metrics.json"
-    agent2_report = json.loads(agent2_report_path.read_text()) if agent2_report_path.exists() else {}
+    # Agent 2: KEV-labeled ranker (external label, no tautology)
+    a2_metrics_path = reports_dir / "agent2_kev_metrics.json"
+    a2 = json.loads(a2_metrics_path.read_text()) if a2_metrics_path.exists() else {}
+    a2_model_path = models_dir / "agent2_logistic_kev.joblib"
+    a2_loaded = a2_model_path.exists()
 
-    # Build alert list: fire when model probability > 0.5 AND true positive
-    a1_alerts = a1_test[(a1_test["alert_score"] >= 0.5) & (a1_test["is_attack"] == 1)]
-    a3_alerts = a3_test[(a3_test["alert_score"] >= 0.5) & (a3_test["is_attack"] == 1)]
+    def honest_precision(tp, fp):
+        total = tp + fp
+        return round(tp / total, 4) if total else 0.0
 
-    alerts = []
-    # Agent 1 alerts
-    for row in a1_alerts.head(50).to_dict(orient="records"):
-        attack_hits = map_agent1_event(row, techniques)
-        if not attack_hits:
-            continue
-        enriched = enrich_event(attack_hits)
-        alerts.append({
-            "detector": "agent1_xgboost",
-            "alert_score": round(float(row["alert_score"]), 4),
-            "ground_truth_attack_class": row["attack_class"],
-            "scenario_id": int(row["scenario_id"]),
-            "attack_mappings": enriched,
-        })
-
-    # Agent 3 alerts
-    for row in a3_alerts.head(50).to_dict(orient="records"):
-        attack_hits = map_agent3_event(row, techniques)
-        if not attack_hits:
-            continue
-        enriched = enrich_event(attack_hits)
-        alerts.append({
-            "detector": "agent3_random_forest",
-            "alert_score": round(float(row["alert_score"]), 4),
-            "ground_truth_attack_class": row["attack_class"],
-            "scenario_id": int(row["scenario_id"]),
-            "attack_mappings": enriched,
-        })
-
+    alerts = a1_alerts + a3_alerts
     out = {
-        "pipeline": "TerraModel Phase 03 orchestrator",
-        "total_a1_alerts_above_threshold": int((a1_test["alert_score"] >= 0.5).sum()),
-        "total_a3_alerts_above_threshold": int((a3_test["alert_score"] >= 0.5).sum()),
-        "agent2_top_k_count": agent2_report.get("top_k", 0),
-        "agent2_ot_critical_in_top_k": agent2_report.get("top_k_ot_critical_count", 0),
-        "sample_alerts": alerts[:10],  # Show 10 sample alerts
+        "pipeline": "TerraModel deep-learning orchestrator",
+        "alert_threshold": THRESHOLD,
+        "agent1": {
+            "model": "keras_mlp",
+            "alerts_fired": a1_fired,
+            "true_positives": a1_tp,
+            "false_positives": a1_fp,
+            "precision": honest_precision(a1_tp, a1_fp),
+        },
+        "agent3": {
+            "model": "keras_mlp",
+            "alerts_fired": a3_fired,
+            "true_positives": a3_tp,
+            "false_positives": a3_fp,
+            "precision": honest_precision(a3_tp, a3_fp),
+        },
+        "agent2": {
+            "model": "logistic_kev" if a2_loaded else "not_run",
+            "label_source": a2.get("label_source", "n/a"),
+            "precision_at_top_k": a2.get("precision_at_top_k"),
+            "top_k": a2.get("top_k", cfg["agent2"]["top_k"]),
+            "n_kev_matches_positive": a2.get("n_kev_matches_positive"),
+        },
+        "sample_alerts": alerts[:10],
         "total_sample_alerts_recorded": len(alerts),
     }
 
     (reports_dir / "consolidated_alerts.json").write_text(json.dumps(out, indent=2, default=str))
-    print(f"[orch] Agent 1 alerts above threshold: {out['total_a1_alerts_above_threshold']}")
-    print(f"[orch] Agent 3 alerts above threshold: {out['total_a3_alerts_above_threshold']}")
-    print(f"[orch] Agent 2 OT-critical in top-{agent2_report.get('top_k', 0)}: {agent2_report.get('top_k_ot_critical_count', 0)}")
+    print(f"[orch] Agent 1 NN: fired={a1_fired}  TP={a1_tp}  FP={a1_fp}  precision={out['agent1']['precision']}")
+    print(f"[orch] Agent 3 NN: fired={a3_fired}  TP={a3_tp}  FP={a3_fp}  precision={out['agent3']['precision']}")
+    print(f"[orch] Agent 2 KEV ranker loaded: {a2_loaded}  precision@k={a2.get('precision_at_top_k')}")
     print(f"[orch] Sample alerts enriched with framework controls: {len(alerts)}")
     print(f"[orch] Wrote -> reports/phase03/consolidated_alerts.json")
 

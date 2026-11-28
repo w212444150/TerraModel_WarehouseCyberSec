@@ -49,7 +49,7 @@ Every rubric requirement for the Phase 03 Trained Model with Evaluation Report d
 | Team consultations on model selection | Co-lead attribution throughout | Robert B. Thompson and Cesar Noriega listed on every deliverable |
 | Progress check-ins | Phase 02 and Phase 03 reports | Separate reports for each phase showing week-by-week progress |
 | Technical guidance | GitHub Actions CI on every push | Automated validation plus `make test` locally |
-| Team working sessions | Dual-course mirror in `TeamPhalanx-Final-Project` | Same code, shared across teammates |
+| Team working sessions | Dual-course mirror in `TeamTerraModel-Final-Project` | Same code, shared across teammates |
 | Problem-solving discussions | `docs/phase03-limitation-fixes.md` | 4 honest limitations with how each was fixed |
 | Resource allocation coordination | `docs/phase03-model-report.md` section 1.3 | CPU vs GPU, laptop vs Colab explained |
 | Progress presentations | `docs/phase01-initial-advance.pptx` (initial), `docs/TerraModel_Phase03_Deliverable.docx` (now) | Formal submission artifacts |
@@ -61,7 +61,7 @@ Every rubric requirement for the Phase 03 Trained Model with Evaluation Report d
 ## How to verify every claim in this document
 
 ```bash
-git clone https://github.com/w212444150/TerraModel_WarehouseCyberSec.git
+git clone https://github.com/YOUR-USERNAME/TerraModel_WarehouseCyberSec.git
 cd TerraModel_WarehouseCyberSec
 make setup
 make phase03-fixes           # all limitation fixes

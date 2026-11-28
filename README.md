@@ -1,6 +1,6 @@
 # TerraModel - Cybersecurity in AI-Powered Warehouse Automation
 
-Capstone project by **Robert B. Thompson** and **Cesar Noriega** (Team TerraModel), Applied AI and Robotics AAS, Houston Community College, Fall 2026.
+Team TerraModel: **Robert B. Thompson** (Co-lead), **Cesar Noriega** (Co-lead). Applied AI and Robotics AAS, Houston Community College, Fall 2026. Applied AI and Robotics Capstone.
 
 Multi-agent AI system for detecting cyber threats against robots, PLCs, and industrial sensors in an automated warehouse environment. Three detection agents feed an orchestrator that tags findings with real MITRE ATT&CK for ICS technique IDs and defensive controls from NIST CSF 2.0, IEC 62443, NIST SP 800-82 Rev. 3, and MITRE D3FEND.
 
@@ -13,22 +13,46 @@ Start here. Each row below links to the full submission for one phase.
 | Phase 01 | 1-3 | [Initial Advance (slide deck)](docs/phase01-initial-advance.pptx) | [Phase 01 markdown](docs/phase01-initial-advance.md) |
 | Phase 02 | 4-6 | [Phase 02 Data Report](docs/phase02-data-report.md) | - |
 | Phase 03 | 7-10 | **[Phase 03 Deliverable (Word)](docs/TerraModel_Phase03_Deliverable.docx)** or [PDF](docs/TerraModel_Phase03_Deliverable.pdf) | [Model Report](docs/phase03-model-report.md), [Limitation Fixes](docs/phase03-limitation-fixes.md) |
-| Phase 04 | 11-12 | Integration, red team dry run, final delivery (planned) | - |
+| Phase 04 | 11-13 | **[Phase 04 Deliverable (Word)](docs/TerraModel_Phase04_Deliverable.docx)** or [PDF](docs/TerraModel_Phase04_Deliverable.pdf) | [Architecture](docs/architecture.md), [Operator Guide](docs/operator-guide.md), [Demo Script](docs/phase04-demo-script.md), [Bug Log](docs/phase04-bugs-and-fixes.md), [Rubric Map](docs/phase04-rubric-compliance.md) |
 
-### Reproduce every number in the Phase 03 deliverable
+### Run everything (Phase 04, about 4 minutes on a laptop)
 
 ```bash
 git clone https://github.com/w212444150/TerraModel_WarehouseCyberSec.git
 cd TerraModel_WarehouseCyberSec
-make setup           # install dependencies
-make phase03-fixes   # run the full Phase 03 pipeline with limitation fixes
-make multi-seed      # 10-seed mean +/- std per metric (honest variance check)
-make test            # pytest suite, all pass
+make setup      # install dependencies (TensorFlow, FastAPI, Streamlit)
+make phase04    # train both neural nets + KEV ranker, 37 tests, load test, red team dry run
+make ui         # operator dashboard at http://localhost:8501
+make api        # REST API at http://localhost:8000/docs (optional, dashboard works without it)
 ```
 
-Total runtime: about 2 minutes on a laptop. Random seed is pinned at 42 in `config.yaml` for reproducibility. The `multi-seed` target runs 10 different seeds to prove the pipeline actually trains a model (not reporting fixed hardcoded numbers) and reports real statistical variance. See [`docs/data-sources-and-variance.md`](docs/data-sources-and-variance.md) for the full data-sources audit and current multi-seed metrics.
+Docker: `docker compose up --build` starts the API and the dashboard with a shared SQLite volume.
 
-Google Colab version (recommended for graders): paste cells from `docs/phase03-model-report.md` section 6 into a fresh Colab notebook. The live CISA KEV catalog returns 1,764+ real entries on Colab (sandbox blocks it).
+The seed in `config.yaml` is `null`, so every run draws fresh randomness. Data, splits, and network weights change each cycle, and the reported numbers move with them. Nothing is cached or pinned to a lucky run. Rerun `make dl` twice and the metrics differ, which is the honest signal that the pipeline actually trains instead of printing stored numbers.
+
+Google Colab (recommended for graders): open [`notebooks/Capstone_TerraModel.ipynb`](notebooks/Capstone_TerraModel.ipynb), set your GitHub handle in the clone cell, and run all. The live CISA KEV catalog returns 1,700+ real entries on Colab.
+
+## Phase 04 application layer (Weeks 11-13)
+
+| Week | Requirement | Where it lives | Proof |
+|---|---|---|---|
+| 11 | User interface | `services/ui/app.py` (Streamlit: Overview, Live Detection, Alert Feed, Vulnerabilities, How it works) | `make ui` |
+| 11 | API | `services/api/main.py` (FastAPI, 12 endpoints, OpenAPI docs at `/docs`) | `make api` |
+| 11 | Backend | `services/core.py` (one engine loads the models once; API and UI share it) | `tests/test_api.py` |
+| 11 | Database | `services/db/schema.sql` + `store.py` (SQLite: runs, alerts, feedback) | `tests/test_db.py` |
+| 11 | Components | agents, orchestrator mappers, engine, store, API, UI as separate modules | `docs/architecture.md` |
+| 12 | Integration | engine -> API -> SQLite -> dashboard, Docker Compose wiring | `tests/test_e2e.py` |
+| 12 | Unit / integration / system tests | 37 pytest cases across `tests/` | `make test` |
+| 12 | Performance | singleton model load, batch inference, one transaction per run; p99 164 ms vs 1000 ms budget | `make load-test` |
+| 12 | Bug fixing | 10 logged items with root cause, fix, verification | `docs/phase04-bugs-and-fixes.md` |
+| 12 | User testing | operator feedback loop on the dashboard, verdicts persisted | Alert Feed tab |
+| 13 | Deployment environment | `Dockerfile`, `docker-compose.yml`, GitHub Actions builds and smoke-tests the image | `.github/workflows/ci.yml` |
+| 13 | Documentation | architecture, operator guide, demo script, bug log, rubric map, this README | `docs/` |
+| 13 | Demonstration | scripted 10-minute walkthrough plus `make red-team` evidence | `docs/phase04-demo-script.md` |
+| 13 | Complete testing | CI runs train, test, benchmark, red team, Docker build on every push | GitHub Actions |
+| 13 | Package deliverables | `make package` -> `dist/TerraModel_Phase04_<date>_<commit>.zip` with SHA-256 manifest | `scripts/package_release.py` |
+
+**Live data guarantee.** `POST /simulate/{agent}` and the dashboard's Run detection button draw held-out windows the networks never trained on, add gaussian sensor noise seeded from the nanosecond clock, score them, and store the run with its seed. Two requests never score the same data; pass a `seed` to reproduce one. Training itself is unpinned (`seed: null`), so `make dl` gives new models and new metrics every run.
 
 ## Honest scope statement
 
@@ -38,44 +62,48 @@ All metrics below come from actually running the code in this repo. No hand-wave
 
 ## What the system does
 
-| Agent | Job | Baseline Method |
-|---|---|---|
-| Agent 1 | Detect anomalies in OT network traffic | Isolation Forest on 15 network-window features |
-| Agent 2 | Rank unpatched ICS vulnerabilities to fix | Rule-based CVSS + exposure + age score |
-| Agent 3 | Detect spoofed commands and robot deviations | Mahalanobis distance threshold on 7 robot features |
-| Orchestrator | Correlate agent outputs; tag with ATT&CK for ICS | Rule-based mapping to T0836, T0855, T0832, T0814, T0859, T0866, T0863 |
-
-## Model results (actual, from one full pipeline run with seed=42)
-
-Phase 02 baselines are the floor. Phase 03 supervised models beat them substantially.
-
-| Agent | Phase 02 Baseline | Phase 03 Champion | Lift |
+| Agent | Job | Operational model (now) | Phase 02 baseline (kept for reference) |
 |---|---|---|---|
-| Agent 1 | Isolation Forest, F1=0.242, PR-AUC=0.545 | XGBoost (Optuna-tuned), F1=0.434, **PR-AUC=0.660** | +21% PR-AUC, +79% F1 |
-| Agent 2 | Rule-based, 7 of 10 OT-critical in top-10 | Learned Logistic, **10 of 10** OT-critical | +3 of 10 |
-| Agent 3 | Mahalanobis (p95), F1=0.374, Recall=0.244 | Random Forest, **F1=0.793, Recall=0.781, PR-AUC=0.897** | +112% F1, +220% Recall |
+| Agent 1 | Detect anomalies in OT network traffic | Keras neural net on 15 network-window features | Isolation Forest |
+| Agent 2 | Rank unpatched ICS vulnerabilities to fix | Logistic ranker with CISA KEV external label | Rule-based CVSS + exposure + age |
+| Agent 3 | Detect spoofed commands and robot deviations | Keras neural net on 7 robot features | Mahalanobis distance threshold |
+| Orchestrator | Correlate agent outputs; tag with ATT&CK for ICS | Loads both neural nets + the KEV ranker, fires on score, counts false positives | Rule-based mapping to T0836, T0855, T0832, T0814, T0859, T0866, T0863 |
 
-Full Phase 03 details with error analysis, SHAP summaries, confusion matrices, and PR curves: [`docs/phase03-model-report.md`](docs/phase03-model-report.md)
+The operational path is deep learning (`make dl`). The tree and statistical models (XGBoost, Random Forest, Isolation Forest, Mahalanobis) stay in the repo under `make phase03` for the Capstone comparison in two weeks.
 
-Metrics JSON files: [`reports/phase03/agent1_metrics.json`](reports/phase03/agent1_metrics.json), [`reports/phase03/agent2_metrics.json`](reports/phase03/agent2_metrics.json), [`reports/phase03/agent3_metrics.json`](reports/phase03/agent3_metrics.json)
+## Deep-learning results (one representative cycle; your run will differ)
 
-## Reproduce the full pipeline
+The seed is unpinned, so these numbers move every run. The point is not a headline score, it is an honest detector. The figures below are one cycle, not a fixed claim.
+
+| Agent | Model | F1 | Precision | Recall | PR-AUC |
+|---|---|---|---|---|---|
+| Agent 1 | Keras MLP on network features | ~0.40 | ~0.70 | ~0.30 | ~0.67 |
+| Agent 3 | Keras MLP on robot-integrity features | ~0.75 | ~0.79 | ~0.73 | ~0.85 |
+| Agent 2 | Logistic ranker, CISA KEV external label | Precision@10 reported on real KEV labels; CV ROC-AUC well below 1.0 (not tautological) |
+
+Agent 1 recall is capped on purpose. Attacks that only touch the PLC (T0836 Modify Parameter, T0832 Manipulation of View) leave network traffic normal, so a network detector cannot see them. That is a real limitation, reported rather than hidden. The orchestrator fires on the model score alone and counts false positives, so [`reports/phase03/consolidated_alerts.json`](reports/phase03/consolidated_alerts.json) shows true precision instead of a pre-filtered success story.
+
+Metrics JSON: [`reports/phase03/agent1_dl_metrics.json`](reports/phase03/agent1_dl_metrics.json), [`reports/phase03/agent3_dl_metrics.json`](reports/phase03/agent3_dl_metrics.json), [`reports/phase03/agent2_kev_metrics.json`](reports/phase03/agent2_kev_metrics.json)
+
+## Make targets
 
 ```bash
-git clone https://github.com/w212444150/TerraModel_WarehouseCyberSec.git
-cd TerraModel_WarehouseCyberSec
-
-python3 -m venv venv && source venv/bin/activate
-make setup
-make data        # fetch threat data + generate synthetic telemetry + clean + features + split
-make baseline    # Phase 02 unsupervised baselines
-make phase03     # Phase 03 supervised models + framework mapper + orchestrator
-make eda         # produce EDA charts and metrics_summary.json
-make test        # 11 pytest cases
-make all         # data + baseline + eda + phase03
+make setup       # install dependencies
+make dl          # train: data + both neural nets + KEV ranker + orchestrator (about 90 s)
+make test        # 37 pytest cases: unit, integration, system
+make api         # FastAPI on :8000
+make ui          # Streamlit dashboard on :8501
+make load-test   # latency / throughput benchmark -> reports/phase04/load_test.json
+make red-team    # replay every ATT&CK technique on fresh data -> reports/phase04/
+make phase04     # dl + test + load-test + red-team
+make demo        # terminal demo of one live alert
+make docker-up   # docker compose up --build (API + dashboard)
+make package     # zip the deliverable set into dist/
+make phase03     # tree/statistical models kept for comparison
+make multi-seed  # variance report across seeds (tree models)
 ```
 
-Total runtime on a laptop: about 90 seconds end to end for the full `make all`.
+`make dl` runs in about 90 seconds on a laptop. Because the seed is unpinned, two runs give different numbers on purpose.
 
 ## Dataset generated by the pipeline
 
@@ -88,7 +116,7 @@ Total runtime on a laptop: about 90 seconds end to end for the full `make all`.
 
 - 8 scenarios (4 normal, 4 attack) at 10 minutes per scenario.
 - Attack scenarios inject one of 7 MITRE ATT&CK for ICS techniques each.
-- Train / val / test split: 70 / 15 / 15, stratified by `attack_class`, seed 42.
+- Train / val / test split: 70 / 15 / 15, stratified by `attack_class`, unpinned seed (fresh split each run).
 
 ## Real threat data integrated
 
@@ -99,33 +127,32 @@ Total runtime on a laptop: about 90 seconds end to end for the full `make all`.
 
 ```
 TerraModel_WarehouseCyberSec/
-  README.md                                 # this file
-  Makefile                                  # setup | data | baseline | eda | test
-  config.yaml                               # all seeds and paths
-  requirements.txt                          # pinned minimums
-  .github/workflows/ci.yml                  # GitHub Actions pipeline test
-  collectors/
-    generate_synthetic.py                   # pure-Python synthetic OT data generator
-    fetch_attack.py                         # downloads MITRE ATT&CK ICS STIX bundle
-    fetch_cisa.py                           # fetches CISA ICS advisories (with fallback)
-  pipeline/
-    clean.py                                # cleaning + removal reasons report
-    features.py                             # per-agent feature engineering
-    split.py                                # stratified 70/15/15 split
+  README.md, SUBMISSIONS.md                 # start here
+  Makefile                                  # every target listed above
+  config.yaml                               # paths and the (unpinned) seed
+  requirements.txt                          # TensorFlow, scikit-learn, FastAPI, Streamlit, pytest
+  Dockerfile, docker-compose.yml, docker/   # deployment
+  .github/workflows/ci.yml                  # train, test, benchmark, red team, Docker build
+  collectors/                               # synthetic generator, ATT&CK / CISA / KEV fetchers, HAI loader
+  pipeline/                                 # clean, features, split
   agents/
-    agent1_anomaly/baseline.py              # Isolation Forest
-    agent2_assessment/baseline.py           # Rule-based CVSS+exposure ranker
-    agent3_integrity/baseline.py            # Mahalanobis distance threshold
-    orchestrator/attack_mapper.py           # ATT&CK ID tagging
-  notebooks/
-    06_baseline_eda.py                      # charts + metrics_summary.json
-  tests/
-    test_pipeline.py                        # 6 pytest cases
-  data/                                     # generated, gitignored except .gitkeeps
-  models/                                   # fitted models (gitignored)
-  reports/                                  # metrics + charts (gitignored)
-  docs/
-    phase02-data-report.md                  # Phase 02 submission (plain-text form)
+    dl_common.py                            # shared Keras MLP, class weights, evaluation
+    agent1_anomaly/dl_detector.py           # Agent 1 neural net (network features)
+    agent3_integrity/dl_detector.py         # Agent 3 neural net (robot features)
+    agent2_assessment/phase03_kev.py        # Agent 2 ranker with CISA KEV labels
+    orchestrator/                           # attack_mapper, framework_mapper, phase03_pipeline, ensemble
+    */baseline.py, */phase03_*.py           # Phase 02 / 03 models kept for comparison
+  services/
+    core.py                                 # detection engine (load once, score, jitter, map)
+    db/schema.sql, db/store.py              # SQLite alert store
+    api/main.py                             # FastAPI service
+    ui/app.py                               # Streamlit dashboard
+  scripts/                                  # load_test, red_team_dryrun, package_release
+  experiments/                              # demo, live_eval, multi_seed_eval, tracker
+  tests/                                    # test_pipeline, test_phase03*, test_db, test_api, test_e2e
+  notebooks/Capstone_TerraModel.ipynb       # Colab runner
+  docs/                                     # phase reports, architecture, operator guide, demo script, bug log
+  data/, models/, reports/                  # generated by make dl / make phase04
 ```
 
 ## Cybersecurity framework mapping (Phase 03)
@@ -153,13 +180,11 @@ Every entry in [`reports/phase03/consolidated_alerts.json`](reports/phase03/cons
 
 ## What is NOT yet in this repo (honest gaps)
 
-- No Factory I/O integration. The synthetic data generator replaces it in Phase 02.
-- No OpenPLC runtime connected to a sim.
-- No ROS 2 Humble node capturing real robot data.
-- No supervised deep models yet. Isolation Forest and Mahalanobis are unsupervised floors.
-- No orchestrator REST API yet. Attack mapper exists as a Python module. FastAPI wrapper lands in Phase 03.
-- No Streamlit operator UI yet. Phase 03.
-- Agent 2 uses the 25-advisory fallback dataset when the CISA live feed is unreachable. On a network that allows cisa.gov the live feed replaces it transparently.
+- No Factory I/O, OpenPLC, or ROS 2 feed. The synthetic generator stands in; the agents, API, and dashboard do not change when a real feed arrives.
+- Agent 1 reads network features only, so PLC-only techniques (T0836, T0832) stay invisible to it. Agent 3 covers them.
+- The ATT&CK technique tag on an alert comes from feature rules, not from the network. A multi-class head is the planned fix (bug log item 3).
+- Agent 2 uses the bundled 25-advisory and 20-entry KEV samples when cisa.gov is unreachable; on an open network the live feeds replace them.
+- SQLite is the right store for a single-site deployment and a demo; a multi-site deployment would move to PostgreSQL. The store module is the only file that would change.
 
 ## Privacy and ethics
 
@@ -168,13 +193,19 @@ Every entry in [`reports/phase03/consolidated_alerts.json`](reports/phase03/cons
 - Every ATT&CK mapping cites MITRE directly via its real STIX bundle. No invented techniques.
 - Academic research only, not production security.
 
-## Phase 03 roadmap
+## Roadmap
 
-1. **Weeks 7-8**: Replace Isolation Forest with Autoencoder+LSTM for Agent 1. Replace rule-based Agent 2 with XGBoost ranker. Train trajectory+command-sequence LSTM for Agent 3.
-2. **Weeks 9-10**: Build the orchestrator FastAPI service and Streamlit operator UI.
-3. **Weeks 11-12**: Red team dry run, final metrics, 10-minute demo video.
+Done (Phase 01-04):
+- Synthetic warehouse OT generator, live MITRE ATT&CK for ICS and CISA threat data, 70/15/15 pipeline.
+- Keras neural nets for Agent 1 and Agent 3, KEV-labelled Agent 2 ranker, orchestrator with four-framework mapping.
+- Unpinned training seed and fresh jittered data on every live detection.
+- FastAPI service, SQLite alert store with operator feedback, Streamlit dashboard.
+- 37 tests, load test, red team dry run, Docker image and Compose, CI with container smoke test.
 
-Full Phase 02 data report: [`docs/phase02-data-report.md`](docs/phase02-data-report.md).
+Next (after the Capstone):
+- Multi-class softmax head so the network predicts the ATT&CK technique directly.
+- PLC feature fusion for Agent 1 without label leakage; sequence models (LSTM / autoencoder) on raw telemetry.
+- Replace the generator with a Factory I/O + OpenPLC + ROS 2 feed; move the store to PostgreSQL for multi-site use.
 
 ## Contact
 

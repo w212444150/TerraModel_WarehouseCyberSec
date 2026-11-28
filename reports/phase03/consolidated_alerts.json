@@ -1,388 +1,523 @@
 {
-  "pipeline": "TerraModel Phase 03 orchestrator",
-  "total_a1_alerts_above_threshold": 283,
-  "total_a3_alerts_above_threshold": 1059,
-  "agent2_top_k_count": 10,
-  "agent2_ot_critical_in_top_k": 10,
+  "pipeline": "TerraModel deep-learning orchestrator",
+  "alert_threshold": 0.5,
+  "agent1": {
+    "model": "keras_mlp",
+    "alerts_fired": 179,
+    "true_positives": 119,
+    "false_positives": 60,
+    "precision": 0.6648
+  },
+  "agent3": {
+    "model": "keras_mlp",
+    "alerts_fired": 1091,
+    "true_positives": 812,
+    "false_positives": 279,
+    "precision": 0.7443
+  },
+  "agent2": {
+    "model": "logistic_kev",
+    "label_source": "CISA Known Exploited Vulnerabilities (KEV) catalog",
+    "precision_at_top_k": 1.0,
+    "top_k": 10,
+    "n_kev_matches_positive": 16
+  },
   "sample_alerts": [
     {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.9467,
-      "ground_truth_attack_class": "T0855",
-      "scenario_id": 7,
+      "detector": "agent1_neural_net",
+      "alert_score": 1.0,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0866",
+      "scenario_id": 6,
       "attack_mappings": [
         {
-          "technique_id": "T0855",
-          "name": "",
-          "url": "",
+          "technique_id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "url": "https://attack.mitre.org/techniques/T0866",
           "frameworks": {
-            "attack_tactic": "Impair Process Control",
+            "attack_tactic": "Initial Access",
             "nist_csf_2_0": [
-              "DE.AE-02 (Potentially adverse events are analyzed)",
-              "DE.CM-01 (Networks monitored)",
-              "PR.AA-01 (Identities and credentials are managed)"
+              "ID.RA-01 (Vulnerabilities are identified)",
+              "PR.PS-02 (Software is maintained)",
+              "DE.CM-01 (Networks monitored)"
             ],
             "iec_62443_3_3": [
-              "SR 1.1 (Human user identification and authentication)",
-              "SR 1.2 (Software process and device identification)",
-              "SR 3.1 (Communication integrity)"
+              "SR 2.4 (Mobile code)",
+              "SR 3.2 (Protection from malicious code)",
+              "SR 7.8 (Auditable events)"
             ],
             "nist_sp_800_82r3": [
-              "6.2.3 (Access control)",
-              "6.2.5 (Authentication and authorization)",
-              "6.2.7 (Monitoring and reporting)"
+              "5.3 (Vulnerability management)",
+              "6.2.1 (System hardening)"
             ],
             "mitre_d3fend": [
-              "D3-MFA (Multi-factor Authentication)",
               "D3-NTA (Network Traffic Analysis)",
-              "D3-PCSV (Process Code Segment Verification)"
+              "D3-RFEM (Remote File Access Mediation)",
+              "D3-PH (Process Hardening)"
             ]
           }
         }
       ]
     },
     {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.95,
-      "ground_truth_attack_class": "T0855",
-      "scenario_id": 7,
+      "detector": "agent1_neural_net",
+      "alert_score": 1.0,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0866",
+      "scenario_id": 6,
       "attack_mappings": [
         {
-          "technique_id": "T0814",
-          "name": "",
-          "url": "",
+          "technique_id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "url": "https://attack.mitre.org/techniques/T0866",
           "frameworks": {
-            "attack_tactic": "Inhibit Response Function",
+            "attack_tactic": "Initial Access",
             "nist_csf_2_0": [
-              "DE.CM-01 (Networks monitored)",
-              "DE.AE-02 (Potentially adverse events analyzed)",
-              "PR.IR-04 (Capacity and performance resources)"
+              "ID.RA-01 (Vulnerabilities are identified)",
+              "PR.PS-02 (Software is maintained)",
+              "DE.CM-01 (Networks monitored)"
             ],
             "iec_62443_3_3": [
-              "SR 7.1 (Denial of service protection)",
-              "SR 7.2 (Resource management)"
+              "SR 2.4 (Mobile code)",
+              "SR 3.2 (Protection from malicious code)",
+              "SR 7.8 (Auditable events)"
             ],
             "nist_sp_800_82r3": [
-              "6.2.7 (Monitoring and reporting)",
-              "6.2.9 (Contingency and continuity)"
+              "5.3 (Vulnerability management)",
+              "6.2.1 (System hardening)"
             ],
             "mitre_d3fend": [
               "D3-NTA (Network Traffic Analysis)",
-              "D3-RTSD (Resource Access Pattern Analysis)"
+              "D3-RFEM (Remote File Access Mediation)",
+              "D3-PH (Process Hardening)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "detector": "agent1_neural_net",
+      "alert_score": 1.0,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0866",
+      "scenario_id": 6,
+      "attack_mappings": [
+        {
+          "technique_id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "url": "https://attack.mitre.org/techniques/T0866",
+          "frameworks": {
+            "attack_tactic": "Initial Access",
+            "nist_csf_2_0": [
+              "ID.RA-01 (Vulnerabilities are identified)",
+              "PR.PS-02 (Software is maintained)",
+              "DE.CM-01 (Networks monitored)"
+            ],
+            "iec_62443_3_3": [
+              "SR 2.4 (Mobile code)",
+              "SR 3.2 (Protection from malicious code)",
+              "SR 7.8 (Auditable events)"
+            ],
+            "nist_sp_800_82r3": [
+              "5.3 (Vulnerability management)",
+              "6.2.1 (System hardening)"
+            ],
+            "mitre_d3fend": [
+              "D3-NTA (Network Traffic Analysis)",
+              "D3-RFEM (Remote File Access Mediation)",
+              "D3-PH (Process Hardening)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "detector": "agent1_neural_net",
+      "alert_score": 1.0,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0866",
+      "scenario_id": 6,
+      "attack_mappings": [
+        {
+          "technique_id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "url": "https://attack.mitre.org/techniques/T0866",
+          "frameworks": {
+            "attack_tactic": "Initial Access",
+            "nist_csf_2_0": [
+              "ID.RA-01 (Vulnerabilities are identified)",
+              "PR.PS-02 (Software is maintained)",
+              "DE.CM-01 (Networks monitored)"
+            ],
+            "iec_62443_3_3": [
+              "SR 2.4 (Mobile code)",
+              "SR 3.2 (Protection from malicious code)",
+              "SR 7.8 (Auditable events)"
+            ],
+            "nist_sp_800_82r3": [
+              "5.3 (Vulnerability management)",
+              "6.2.1 (System hardening)"
+            ],
+            "mitre_d3fend": [
+              "D3-NTA (Network Traffic Analysis)",
+              "D3-RFEM (Remote File Access Mediation)",
+              "D3-PH (Process Hardening)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "detector": "agent1_neural_net",
+      "alert_score": 1.0,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0866",
+      "scenario_id": 6,
+      "attack_mappings": [
+        {
+          "technique_id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "url": "https://attack.mitre.org/techniques/T0866",
+          "frameworks": {
+            "attack_tactic": "Initial Access",
+            "nist_csf_2_0": [
+              "ID.RA-01 (Vulnerabilities are identified)",
+              "PR.PS-02 (Software is maintained)",
+              "DE.CM-01 (Networks monitored)"
+            ],
+            "iec_62443_3_3": [
+              "SR 2.4 (Mobile code)",
+              "SR 3.2 (Protection from malicious code)",
+              "SR 7.8 (Auditable events)"
+            ],
+            "nist_sp_800_82r3": [
+              "5.3 (Vulnerability management)",
+              "6.2.1 (System hardening)"
+            ],
+            "mitre_d3fend": [
+              "D3-NTA (Network Traffic Analysis)",
+              "D3-RFEM (Remote File Access Mediation)",
+              "D3-PH (Process Hardening)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "detector": "agent3_neural_net",
+      "alert_score": 0.7433,
+      "is_true_positive": false,
+      "ground_truth_attack_class": "normal",
+      "scenario_id": 3,
+      "attack_mappings": [
+        {
+          "technique_id": "T0836",
+          "name": "Modify Parameter",
+          "url": "https://attack.mitre.org/techniques/T0836",
+          "frameworks": {
+            "attack_tactic": "Impair Process Control",
+            "nist_csf_2_0": [
+              "DE.CM-01 (Networks and network services are monitored)",
+              "DE.CM-09 (Computing hardware and software are monitored)",
+              "PR.DS-05 (Protections against data leaks are implemented)",
+              "PR.PS-06 (Secure configurations)"
+            ],
+            "iec_62443_3_3": [
+              "SR 3.4 (Software and information integrity)",
+              "SR 4.1 (Information confidentiality)",
+              "SR 7.6 (Network and security configuration settings)"
+            ],
+            "nist_sp_800_82r3": [
+              "5.1 (ICS Security Risk Assessment)",
+              "6.2.4 (Change management for ICS)",
+              "6.2.7 (Monitoring and reporting)"
+            ],
+            "mitre_d3fend": [
+              "D3-NTA (Network Traffic Analysis)",
+              "D3-PA (Process Analysis)",
+              "D3-FBA (Function Baseline Analysis)"
             ]
           }
         },
         {
-          "technique_id": "T0855",
-          "name": "",
-          "url": "",
+          "technique_id": "T0832",
+          "name": "Manipulation of View",
+          "url": "https://attack.mitre.org/techniques/T0832",
           "frameworks": {
             "attack_tactic": "Impair Process Control",
             "nist_csf_2_0": [
-              "DE.AE-02 (Potentially adverse events are analyzed)",
-              "DE.CM-01 (Networks monitored)",
-              "PR.AA-01 (Identities and credentials are managed)"
+              "DE.AE-03 (Information is correlated from multiple sources)",
+              "DE.CM-09 (Computing hardware and software monitored)",
+              "PR.DS-06 (Integrity checking mechanisms)"
             ],
             "iec_62443_3_3": [
-              "SR 1.1 (Human user identification and authentication)",
-              "SR 1.2 (Software process and device identification)",
-              "SR 3.1 (Communication integrity)"
-            ],
-            "nist_sp_800_82r3": [
-              "6.2.3 (Access control)",
-              "6.2.5 (Authentication and authorization)",
-              "6.2.7 (Monitoring and reporting)"
-            ],
-            "mitre_d3fend": [
-              "D3-MFA (Multi-factor Authentication)",
-              "D3-NTA (Network Traffic Analysis)",
-              "D3-PCSV (Process Code Segment Verification)"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.9709,
-      "ground_truth_attack_class": "T0866",
-      "scenario_id": 4,
-      "attack_mappings": [
-        {
-          "technique_id": "T0866",
-          "name": "",
-          "url": "",
-          "frameworks": {
-            "attack_tactic": "Initial Access",
-            "nist_csf_2_0": [
-              "ID.RA-01 (Vulnerabilities are identified)",
-              "PR.PS-02 (Software is maintained)",
-              "DE.CM-01 (Networks monitored)"
-            ],
-            "iec_62443_3_3": [
-              "SR 2.4 (Mobile code)",
-              "SR 3.2 (Protection from malicious code)",
-              "SR 7.8 (Auditable events)"
-            ],
-            "nist_sp_800_82r3": [
-              "5.3 (Vulnerability management)",
-              "6.2.1 (System hardening)"
-            ],
-            "mitre_d3fend": [
-              "D3-NTA (Network Traffic Analysis)",
-              "D3-RFEM (Remote File Access Mediation)",
-              "D3-PH (Process Hardening)"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.6771,
-      "ground_truth_attack_class": "T0863",
-      "scenario_id": 5,
-      "attack_mappings": [
-        {
-          "technique_id": "T0814",
-          "name": "",
-          "url": "",
-          "frameworks": {
-            "attack_tactic": "Inhibit Response Function",
-            "nist_csf_2_0": [
-              "DE.CM-01 (Networks monitored)",
-              "DE.AE-02 (Potentially adverse events analyzed)",
-              "PR.IR-04 (Capacity and performance resources)"
-            ],
-            "iec_62443_3_3": [
-              "SR 7.1 (Denial of service protection)",
-              "SR 7.2 (Resource management)"
+              "SR 3.4 (Software and information integrity)",
+              "SR 3.8 (Session integrity)"
             ],
             "nist_sp_800_82r3": [
               "6.2.7 (Monitoring and reporting)",
-              "6.2.9 (Contingency and continuity)"
+              "6.2.8 (Incident response)"
             ],
             "mitre_d3fend": [
-              "D3-NTA (Network Traffic Analysis)",
-              "D3-RTSD (Resource Access Pattern Analysis)"
+              "D3-FBA (Function Baseline Analysis)",
+              "D3-PA (Process Analysis)"
             ]
           }
         }
       ]
     },
     {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.9696,
-      "ground_truth_attack_class": "T0866",
-      "scenario_id": 4,
-      "attack_mappings": [
-        {
-          "technique_id": "T0866",
-          "name": "",
-          "url": "",
-          "frameworks": {
-            "attack_tactic": "Initial Access",
-            "nist_csf_2_0": [
-              "ID.RA-01 (Vulnerabilities are identified)",
-              "PR.PS-02 (Software is maintained)",
-              "DE.CM-01 (Networks monitored)"
-            ],
-            "iec_62443_3_3": [
-              "SR 2.4 (Mobile code)",
-              "SR 3.2 (Protection from malicious code)",
-              "SR 7.8 (Auditable events)"
-            ],
-            "nist_sp_800_82r3": [
-              "5.3 (Vulnerability management)",
-              "6.2.1 (System hardening)"
-            ],
-            "mitre_d3fend": [
-              "D3-NTA (Network Traffic Analysis)",
-              "D3-RFEM (Remote File Access Mediation)",
-              "D3-PH (Process Hardening)"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.9758,
-      "ground_truth_attack_class": "T0855",
+      "detector": "agent3_neural_net",
+      "alert_score": 0.7039,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0859",
       "scenario_id": 7,
       "attack_mappings": [
         {
-          "technique_id": "T0855",
-          "name": "",
-          "url": "",
+          "technique_id": "T0836",
+          "name": "Modify Parameter",
+          "url": "https://attack.mitre.org/techniques/T0836",
           "frameworks": {
             "attack_tactic": "Impair Process Control",
             "nist_csf_2_0": [
-              "DE.AE-02 (Potentially adverse events are analyzed)",
-              "DE.CM-01 (Networks monitored)",
-              "PR.AA-01 (Identities and credentials are managed)"
+              "DE.CM-01 (Networks and network services are monitored)",
+              "DE.CM-09 (Computing hardware and software are monitored)",
+              "PR.DS-05 (Protections against data leaks are implemented)",
+              "PR.PS-06 (Secure configurations)"
             ],
             "iec_62443_3_3": [
-              "SR 1.1 (Human user identification and authentication)",
-              "SR 1.2 (Software process and device identification)",
-              "SR 3.1 (Communication integrity)"
+              "SR 3.4 (Software and information integrity)",
+              "SR 4.1 (Information confidentiality)",
+              "SR 7.6 (Network and security configuration settings)"
             ],
             "nist_sp_800_82r3": [
-              "6.2.3 (Access control)",
-              "6.2.5 (Authentication and authorization)",
+              "5.1 (ICS Security Risk Assessment)",
+              "6.2.4 (Change management for ICS)",
               "6.2.7 (Monitoring and reporting)"
             ],
             "mitre_d3fend": [
-              "D3-MFA (Multi-factor Authentication)",
               "D3-NTA (Network Traffic Analysis)",
-              "D3-PCSV (Process Code Segment Verification)"
+              "D3-PA (Process Analysis)",
+              "D3-FBA (Function Baseline Analysis)"
+            ]
+          }
+        },
+        {
+          "technique_id": "T0832",
+          "name": "Manipulation of View",
+          "url": "https://attack.mitre.org/techniques/T0832",
+          "frameworks": {
+            "attack_tactic": "Impair Process Control",
+            "nist_csf_2_0": [
+              "DE.AE-03 (Information is correlated from multiple sources)",
+              "DE.CM-09 (Computing hardware and software monitored)",
+              "PR.DS-06 (Integrity checking mechanisms)"
+            ],
+            "iec_62443_3_3": [
+              "SR 3.4 (Software and information integrity)",
+              "SR 3.8 (Session integrity)"
+            ],
+            "nist_sp_800_82r3": [
+              "6.2.7 (Monitoring and reporting)",
+              "6.2.8 (Incident response)"
+            ],
+            "mitre_d3fend": [
+              "D3-FBA (Function Baseline Analysis)",
+              "D3-PA (Process Analysis)"
             ]
           }
         }
       ]
     },
     {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.957,
-      "ground_truth_attack_class": "T0855",
+      "detector": "agent3_neural_net",
+      "alert_score": 0.7147,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0859",
       "scenario_id": 7,
       "attack_mappings": [
         {
-          "technique_id": "T0855",
-          "name": "",
-          "url": "",
+          "technique_id": "T0836",
+          "name": "Modify Parameter",
+          "url": "https://attack.mitre.org/techniques/T0836",
           "frameworks": {
             "attack_tactic": "Impair Process Control",
             "nist_csf_2_0": [
-              "DE.AE-02 (Potentially adverse events are analyzed)",
-              "DE.CM-01 (Networks monitored)",
-              "PR.AA-01 (Identities and credentials are managed)"
+              "DE.CM-01 (Networks and network services are monitored)",
+              "DE.CM-09 (Computing hardware and software are monitored)",
+              "PR.DS-05 (Protections against data leaks are implemented)",
+              "PR.PS-06 (Secure configurations)"
             ],
             "iec_62443_3_3": [
-              "SR 1.1 (Human user identification and authentication)",
-              "SR 1.2 (Software process and device identification)",
-              "SR 3.1 (Communication integrity)"
+              "SR 3.4 (Software and information integrity)",
+              "SR 4.1 (Information confidentiality)",
+              "SR 7.6 (Network and security configuration settings)"
             ],
             "nist_sp_800_82r3": [
-              "6.2.3 (Access control)",
-              "6.2.5 (Authentication and authorization)",
+              "5.1 (ICS Security Risk Assessment)",
+              "6.2.4 (Change management for ICS)",
               "6.2.7 (Monitoring and reporting)"
             ],
             "mitre_d3fend": [
-              "D3-MFA (Multi-factor Authentication)",
               "D3-NTA (Network Traffic Analysis)",
-              "D3-PCSV (Process Code Segment Verification)"
+              "D3-PA (Process Analysis)",
+              "D3-FBA (Function Baseline Analysis)"
             ]
           }
-        }
-      ]
-    },
-    {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.963,
-      "ground_truth_attack_class": "T0866",
-      "scenario_id": 4,
-      "attack_mappings": [
+        },
         {
-          "technique_id": "T0866",
-          "name": "",
-          "url": "",
+          "technique_id": "T0832",
+          "name": "Manipulation of View",
+          "url": "https://attack.mitre.org/techniques/T0832",
           "frameworks": {
-            "attack_tactic": "Initial Access",
+            "attack_tactic": "Impair Process Control",
             "nist_csf_2_0": [
-              "ID.RA-01 (Vulnerabilities are identified)",
-              "PR.PS-02 (Software is maintained)",
-              "DE.CM-01 (Networks monitored)"
+              "DE.AE-03 (Information is correlated from multiple sources)",
+              "DE.CM-09 (Computing hardware and software monitored)",
+              "PR.DS-06 (Integrity checking mechanisms)"
             ],
             "iec_62443_3_3": [
-              "SR 2.4 (Mobile code)",
-              "SR 3.2 (Protection from malicious code)",
-              "SR 7.8 (Auditable events)"
+              "SR 3.4 (Software and information integrity)",
+              "SR 3.8 (Session integrity)"
             ],
             "nist_sp_800_82r3": [
-              "5.3 (Vulnerability management)",
-              "6.2.1 (System hardening)"
+              "6.2.7 (Monitoring and reporting)",
+              "6.2.8 (Incident response)"
             ],
             "mitre_d3fend": [
-              "D3-NTA (Network Traffic Analysis)",
-              "D3-RFEM (Remote File Access Mediation)",
-              "D3-PH (Process Hardening)"
+              "D3-FBA (Function Baseline Analysis)",
+              "D3-PA (Process Analysis)"
             ]
           }
         }
       ]
     },
     {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.9576,
-      "ground_truth_attack_class": "T0855",
+      "detector": "agent3_neural_net",
+      "alert_score": 0.7644,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0859",
       "scenario_id": 7,
       "attack_mappings": [
         {
-          "technique_id": "T0855",
-          "name": "",
-          "url": "",
+          "technique_id": "T0836",
+          "name": "Modify Parameter",
+          "url": "https://attack.mitre.org/techniques/T0836",
           "frameworks": {
             "attack_tactic": "Impair Process Control",
             "nist_csf_2_0": [
-              "DE.AE-02 (Potentially adverse events are analyzed)",
-              "DE.CM-01 (Networks monitored)",
-              "PR.AA-01 (Identities and credentials are managed)"
+              "DE.CM-01 (Networks and network services are monitored)",
+              "DE.CM-09 (Computing hardware and software are monitored)",
+              "PR.DS-05 (Protections against data leaks are implemented)",
+              "PR.PS-06 (Secure configurations)"
             ],
             "iec_62443_3_3": [
-              "SR 1.1 (Human user identification and authentication)",
-              "SR 1.2 (Software process and device identification)",
-              "SR 3.1 (Communication integrity)"
+              "SR 3.4 (Software and information integrity)",
+              "SR 4.1 (Information confidentiality)",
+              "SR 7.6 (Network and security configuration settings)"
             ],
             "nist_sp_800_82r3": [
-              "6.2.3 (Access control)",
-              "6.2.5 (Authentication and authorization)",
+              "5.1 (ICS Security Risk Assessment)",
+              "6.2.4 (Change management for ICS)",
               "6.2.7 (Monitoring and reporting)"
             ],
             "mitre_d3fend": [
-              "D3-MFA (Multi-factor Authentication)",
               "D3-NTA (Network Traffic Analysis)",
-              "D3-PCSV (Process Code Segment Verification)"
+              "D3-PA (Process Analysis)",
+              "D3-FBA (Function Baseline Analysis)"
+            ]
+          }
+        },
+        {
+          "technique_id": "T0832",
+          "name": "Manipulation of View",
+          "url": "https://attack.mitre.org/techniques/T0832",
+          "frameworks": {
+            "attack_tactic": "Impair Process Control",
+            "nist_csf_2_0": [
+              "DE.AE-03 (Information is correlated from multiple sources)",
+              "DE.CM-09 (Computing hardware and software monitored)",
+              "PR.DS-06 (Integrity checking mechanisms)"
+            ],
+            "iec_62443_3_3": [
+              "SR 3.4 (Software and information integrity)",
+              "SR 3.8 (Session integrity)"
+            ],
+            "nist_sp_800_82r3": [
+              "6.2.7 (Monitoring and reporting)",
+              "6.2.8 (Incident response)"
+            ],
+            "mitre_d3fend": [
+              "D3-FBA (Function Baseline Analysis)",
+              "D3-PA (Process Analysis)"
             ]
           }
         }
       ]
     },
     {
-      "detector": "agent1_xgboost",
-      "alert_score": 0.972,
-      "ground_truth_attack_class": "T0866",
-      "scenario_id": 4,
+      "detector": "agent3_neural_net",
+      "alert_score": 0.7548,
+      "is_true_positive": true,
+      "ground_truth_attack_class": "T0859",
+      "scenario_id": 7,
       "attack_mappings": [
         {
-          "technique_id": "T0866",
-          "name": "",
-          "url": "",
+          "technique_id": "T0836",
+          "name": "Modify Parameter",
+          "url": "https://attack.mitre.org/techniques/T0836",
           "frameworks": {
-            "attack_tactic": "Initial Access",
+            "attack_tactic": "Impair Process Control",
             "nist_csf_2_0": [
-              "ID.RA-01 (Vulnerabilities are identified)",
-              "PR.PS-02 (Software is maintained)",
-              "DE.CM-01 (Networks monitored)"
+              "DE.CM-01 (Networks and network services are monitored)",
+              "DE.CM-09 (Computing hardware and software are monitored)",
+              "PR.DS-05 (Protections against data leaks are implemented)",
+              "PR.PS-06 (Secure configurations)"
             ],
             "iec_62443_3_3": [
-              "SR 2.4 (Mobile code)",
-              "SR 3.2 (Protection from malicious code)",
-              "SR 7.8 (Auditable events)"
+              "SR 3.4 (Software and information integrity)",
+              "SR 4.1 (Information confidentiality)",
+              "SR 7.6 (Network and security configuration settings)"
             ],
             "nist_sp_800_82r3": [
-              "5.3 (Vulnerability management)",
-              "6.2.1 (System hardening)"
+              "5.1 (ICS Security Risk Assessment)",
+              "6.2.4 (Change management for ICS)",
+              "6.2.7 (Monitoring and reporting)"
             ],
             "mitre_d3fend": [
               "D3-NTA (Network Traffic Analysis)",
-              "D3-RFEM (Remote File Access Mediation)",
-              "D3-PH (Process Hardening)"
+              "D3-PA (Process Analysis)",
+              "D3-FBA (Function Baseline Analysis)"
+            ]
+          }
+        },
+        {
+          "technique_id": "T0832",
+          "name": "Manipulation of View",
+          "url": "https://attack.mitre.org/techniques/T0832",
+          "frameworks": {
+            "attack_tactic": "Impair Process Control",
+            "nist_csf_2_0": [
+              "DE.AE-03 (Information is correlated from multiple sources)",
+              "DE.CM-09 (Computing hardware and software monitored)",
+              "PR.DS-06 (Integrity checking mechanisms)"
+            ],
+            "iec_62443_3_3": [
+              "SR 3.4 (Software and information integrity)",
+              "SR 3.8 (Session integrity)"
+            ],
+            "nist_sp_800_82r3": [
+              "6.2.7 (Monitoring and reporting)",
+              "6.2.8 (Incident response)"
+            ],
+            "mitre_d3fend": [
+              "D3-FBA (Function Baseline Analysis)",
+              "D3-PA (Process Analysis)"
             ]
           }
         }
       ]
     }
   ],
-  "total_sample_alerts_recorded": 61
+  "total_sample_alerts_recorded": 55
 }

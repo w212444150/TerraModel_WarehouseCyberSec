@@ -8,6 +8,7 @@ on:
 
 jobs:
   pipeline:
+    name: Train, test, benchmark, red team
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,60 +16,64 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch threat data (ATT&CK; CISA falls back to sample on CI)
-        run: |
-          python collectors/fetch_attack.py
-          python collectors/fetch_cisa.py
-        continue-on-error: true
+      - name: Train the deep-learning pipeline (fresh seed every run)
+        env:
+          TF_CPP_MIN_LOG_LEVEL: '3'
+        run: make dl
 
-      - name: Generate synthetic data
-        run: python collectors/generate_synthetic.py
-
-      - name: Clean + feature engineer + split
-        run: |
-          python pipeline/clean.py
-          python pipeline/features.py
-          python pipeline/split.py
-
-      - name: Train Phase 02 baselines
-        run: |
-          python agents/agent1_anomaly/baseline.py
-          python agents/agent2_assessment/baseline.py
-          python agents/agent3_integrity/baseline.py
-
-      - name: Build EDA
-        run: python notebooks/06_baseline_eda.py
-
-      - name: Train Phase 03 supervised models
-        run: |
-          PYTHONPATH=. python agents/agent1_anomaly/phase03_supervised.py
-          PYTHONPATH=. python agents/agent3_integrity/phase03_supervised.py
-          PYTHONPATH=. python agents/agent2_assessment/phase03_learned.py
-          PYTHONPATH=. python agents/orchestrator/phase03_pipeline.py
-          PYTHONPATH=. python -c "from experiments.tracker import consolidate; consolidate()"
-
-      - name: Run tests
+      - name: Unit, integration, and system tests
+        env:
+          TF_CPP_MIN_LOG_LEVEL: '3'
         run: PYTHONPATH=. python -m pytest tests/ -v
 
-      - name: Upload Phase 02 metrics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: metrics-phase02
-          path: reports/metrics_summary.json
+      - name: API load test (Week 12 performance)
+        env:
+          TF_CPP_MIN_LOG_LEVEL: '3'
+        run: PYTHONPATH=. python scripts/load_test.py --requests 100 --batch 50
 
-      - name: Upload Phase 03 artifacts
+      - name: Red team dry run (Week 12-13 system test)
+        env:
+          TF_CPP_MIN_LOG_LEVEL: '3'
+        run: PYTHONPATH=. python scripts/red_team_dryrun.py --windows 100
+
+      - name: Upload Phase 03 + Phase 04 artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: metrics-phase03
+          name: terramodel-reports
           path: |
-            reports/phase03/**/*.json
-            reports/phase03/**/*.png
-            reports/phase03/**/*.csv
+            reports/phase03/*_dl_metrics.json
+            reports/phase03/agent2_kev_metrics.json
+            reports/phase03/consolidated_alerts.json
+            reports/phase03/*.png
+            reports/phase04/*.json
+            reports/phase04/*.png
+
+  docker:
+    name: Build deployment image
+    runs-on: ubuntu-latest
+    needs: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (trains models inside the image)
+        run: docker build -t terramodel:ci .
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name tm -p 8000:8000 terramodel:ci api
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:8000/health | grep -q '"ok"'; then echo "API healthy"; break; fi
+            sleep 3
+          done
+          curl -fs http://localhost:8000/health
+          curl -fs -X POST http://localhost:8000/simulate/agent3 -H 'content-type: application/json' -d '{"n":10}' | head -c 400; echo
+          docker logs tm | tail -20
+          docker rm -f tm
+      - name: Run the test suite inside the container
+        run: docker run --rm terramodel:ci test

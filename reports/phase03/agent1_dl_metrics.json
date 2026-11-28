@@ -1,0 +1,42 @@
+{
+  "model": "keras_mlp",
+  "architecture": "Dense(64)->Dropout(0.3)->Dense(32)->Dropout(0.2)->Dense(1,sigmoid)",
+  "feature_cols": [
+    "pkt_count",
+    "pkt_size_mean",
+    "pkt_size_std",
+    "inter_arrival_mean_ms",
+    "unique_src_ips",
+    "unique_dst_ips",
+    "frac_modbus_tcp",
+    "frac_ethernet_ip",
+    "frac_profinet",
+    "frac_http",
+    "frac_other",
+    "proto_entropy",
+    "size_cv",
+    "src_dst_ratio",
+    "pkt_count_deviation"
+  ],
+  "n_features": 15,
+  "epochs_trained": 47,
+  "note": "Seed is unpinned, so these numbers change every run. Agent 1 uses network features only. PLC-only attacks (T0836, T0832) stay network-invisible, so recall is honestly capped instead of a fake near-1.0.",
+  "test_metrics": {
+    "f1": 0.44155844155844154,
+    "precision": 0.664804469273743,
+    "recall": 0.33055555555555555,
+    "pr_auc": 0.6623073053921111,
+    "roc_auc": 0.5849151234567901,
+    "confusion_matrix": [
+      [
+        300,
+        60
+      ],
+      [
+        241,
+        119
+      ]
+    ],
+    "threshold": 0.5
+  }
+}

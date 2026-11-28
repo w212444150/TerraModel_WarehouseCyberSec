@@ -1,0 +1,444 @@
+{
+  "timestamp": 1795882078.4038117,
+  "windows_per_scenario": 100,
+  "jitter": 0.03,
+  "threshold": 0.5,
+  "scenarios": [
+    {
+      "agent": "agent1",
+      "technique": "T0814",
+      "windows": 100,
+      "seed": 1455542754,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 42,
+      "detection_rate": 0.4667,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 3,
+      "mean_probability": 0.6701,
+      "mapped_technique_counts": {
+        "T0814": 42
+      },
+      "correct_technique_share": 1.0,
+      "latency_ms": 265.15
+    },
+    {
+      "agent": "agent1",
+      "technique": "T0859",
+      "windows": 100,
+      "seed": 1739384681,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 29,
+      "detection_rate": 0.3222,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 1,
+      "mean_probability": 0.5061,
+      "mapped_technique_counts": {
+        "T0814": 29
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 60.96
+    },
+    {
+      "agent": "agent1",
+      "technique": "T0863",
+      "windows": 100,
+      "seed": 1814798118,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 7,
+      "detection_rate": 0.0778,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 7,
+      "mean_probability": 0.4506,
+      "mapped_technique_counts": {
+        "T0814": 7
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 61.17
+    },
+    {
+      "agent": "agent1",
+      "technique": "T0866",
+      "windows": 100,
+      "seed": 1886954630,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 54,
+      "detection_rate": 0.6,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 1,
+      "mean_probability": 0.6798,
+      "mapped_technique_counts": {
+        "T0814": 54
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 51.63
+    },
+    {
+      "agent": "agent1",
+      "technique": "normal",
+      "windows": 100,
+      "seed": 1950732975,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 19,
+      "detection_rate": null,
+      "false_positive_rate": 0.19,
+      "windows_to_first_alert": null,
+      "mean_probability": 0.4605,
+      "mapped_technique_counts": {
+        "T0814": 19
+      },
+      "correct_technique_share": null,
+      "latency_ms": 59.14
+    },
+    {
+      "agent": "agent3",
+      "technique": "T0814",
+      "windows": 100,
+      "seed": 2021734369,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 71,
+      "detection_rate": 0.71,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 0,
+      "mean_probability": 0.605,
+      "mapped_technique_counts": {
+        "T0836": 71
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 105.41
+    },
+    {
+      "agent": "agent3",
+      "technique": "T0859",
+      "windows": 100,
+      "seed": 2140731938,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 83,
+      "detection_rate": 0.83,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 0,
+      "mean_probability": 0.6932,
+      "mapped_technique_counts": {
+        "T0836": 83
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 58.48
+    },
+    {
+      "agent": "agent3",
+      "technique": "T0863",
+      "windows": 100,
+      "seed": 2213299263,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 74,
+      "detection_rate": 0.74,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 1,
+      "mean_probability": 0.6715,
+      "mapped_technique_counts": {
+        "T0836": 74
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 68.42
+    },
+    {
+      "agent": "agent3",
+      "technique": "T0866",
+      "windows": 100,
+      "seed": 2295895092,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 74,
+      "detection_rate": 0.74,
+      "false_positive_rate": null,
+      "windows_to_first_alert": 0,
+      "mean_probability": 0.6312,
+      "mapped_technique_counts": {
+        "T0836": 74
+      },
+      "correct_technique_share": 0.0,
+      "latency_ms": 66.15
+    },
+    {
+      "agent": "agent3",
+      "technique": "normal",
+      "windows": 100,
+      "seed": 2374524766,
+      "jitter": 0.03,
+      "threshold": 0.5,
+      "alerts": 32,
+      "detection_rate": null,
+      "false_positive_rate": 0.32,
+      "windows_to_first_alert": null,
+      "mean_probability": 0.3355,
+      "mapped_technique_counts": {
+        "T0836": 32
+      },
+      "correct_technique_share": null,
+      "latency_ms": 65.99
+    }
+  ],
+  "threshold_sweep": {
+    "agent1": {
+      "rows": [
+        {
+          "threshold": 0.1,
+          "precision": 0.7826,
+          "recall": 1.0,
+          "f1": 0.878,
+          "false_positive_rate": 1.0
+        },
+        {
+          "threshold": 0.15,
+          "precision": 0.7826,
+          "recall": 1.0,
+          "f1": 0.878,
+          "false_positive_rate": 1.0
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.7826,
+          "recall": 1.0,
+          "f1": 0.878,
+          "false_positive_rate": 1.0
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.7826,
+          "recall": 1.0,
+          "f1": 0.878,
+          "false_positive_rate": 1.0
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.7826,
+          "recall": 1.0,
+          "f1": 0.878,
+          "false_positive_rate": 1.0
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.7802,
+          "recall": 0.9861,
+          "f1": 0.8712,
+          "false_positive_rate": 1.0
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.7947,
+          "recall": 0.925,
+          "f1": 0.8549,
+          "false_positive_rate": 0.86
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.8315,
+          "recall": 0.6167,
+          "f1": 0.7081,
+          "false_positive_rate": 0.45
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.8742,
+          "recall": 0.3667,
+          "f1": 0.5166,
+          "false_positive_rate": 0.19
+        },
+        {
+          "threshold": 0.55,
+          "precision": 0.9123,
+          "recall": 0.2889,
+          "f1": 0.4388,
+          "false_positive_rate": 0.1
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9583,
+          "recall": 0.2556,
+          "f1": 0.4035,
+          "false_positive_rate": 0.04
+        },
+        {
+          "threshold": 0.65,
+          "precision": 0.989,
+          "recall": 0.25,
+          "f1": 0.3991,
+          "false_positive_rate": 0.01
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.9886,
+          "recall": 0.2417,
+          "f1": 0.3884,
+          "false_positive_rate": 0.01
+        },
+        {
+          "threshold": 0.75,
+          "precision": 0.9877,
+          "recall": 0.2222,
+          "f1": 0.3628,
+          "false_positive_rate": 0.01
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.9873,
+          "recall": 0.2167,
+          "f1": 0.3554,
+          "false_positive_rate": 0.01
+        },
+        {
+          "threshold": 0.85,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333,
+          "false_positive_rate": 0.0
+        },
+        {
+          "threshold": 0.9,
+          "precision": 1.0,
+          "recall": 0.1972,
+          "f1": 0.3295,
+          "false_positive_rate": 0.0
+        }
+      ],
+      "best_f1_threshold": 0.1,
+      "best_f1": 0.878,
+      "positive_share": 0.783,
+      "caveat": "Sweep pools every attack scenario plus one clean scenario, so attacks are the majority class and F1 reads higher than on a balanced split. Read FPR and per-scenario detection rate alongside it."
+    },
+    "agent3": {
+      "rows": [
+        {
+          "threshold": 0.1,
+          "precision": 0.845,
+          "recall": 0.995,
+          "f1": 0.9139,
+          "false_positive_rate": 0.73
+        },
+        {
+          "threshold": 0.15,
+          "precision": 0.8519,
+          "recall": 0.9925,
+          "f1": 0.9169,
+          "false_positive_rate": 0.69
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.8603,
+          "recall": 0.985,
+          "f1": 0.9184,
+          "false_positive_rate": 0.64
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.8705,
+          "recall": 0.975,
+          "f1": 0.9198,
+          "false_positive_rate": 0.58
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.8727,
+          "recall": 0.9425,
+          "f1": 0.9062,
+          "false_positive_rate": 0.55
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.8814,
+          "recall": 0.91,
+          "f1": 0.8954,
+          "false_positive_rate": 0.49
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.8915,
+          "recall": 0.8625,
+          "f1": 0.8767,
+          "false_positive_rate": 0.42
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.8989,
+          "recall": 0.8225,
+          "f1": 0.859,
+          "false_positive_rate": 0.37
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.9042,
+          "recall": 0.755,
+          "f1": 0.8229,
+          "false_positive_rate": 0.32
+        },
+        {
+          "threshold": 0.55,
+          "precision": 0.913,
+          "recall": 0.6825,
+          "f1": 0.7811,
+          "false_positive_rate": 0.26
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9291,
+          "recall": 0.6225,
+          "f1": 0.7455,
+          "false_positive_rate": 0.19
+        },
+        {
+          "threshold": 0.65,
+          "precision": 0.9561,
+          "recall": 0.545,
+          "f1": 0.6943,
+          "false_positive_rate": 0.1
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.9641,
+          "recall": 0.47,
+          "f1": 0.6319,
+          "false_positive_rate": 0.07
+        },
+        {
+          "threshold": 0.75,
+          "precision": 0.9748,
+          "recall": 0.3875,
+          "f1": 0.5546,
+          "false_positive_rate": 0.04
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.9825,
+          "recall": 0.28,
+          "f1": 0.4358,
+          "false_positive_rate": 0.02
+        },
+        {
+          "threshold": 0.85,
+          "precision": 0.9859,
+          "recall": 0.175,
+          "f1": 0.2972,
+          "false_positive_rate": 0.01
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.9722,
+          "recall": 0.0875,
+          "f1": 0.1606,
+          "false_positive_rate": 0.01
+        }
+      ],
+      "best_f1_threshold": 0.25,
+      "best_f1": 0.9198,
+      "positive_share": 0.8,
+      "caveat": "Sweep pools every attack scenario plus one clean scenario, so attacks are the majority class and F1 reads higher than on a balanced split. Read FPR and per-scenario detection rate alongside it."
+    }
+  }
+}

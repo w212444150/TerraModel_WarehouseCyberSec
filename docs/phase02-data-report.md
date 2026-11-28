@@ -121,7 +121,7 @@ Techniques currently covered: T0836, T0855, T0832, T0814, T0859, T0866, T0863.
 ## 6. Reproducibility
 
 ```bash
-git clone https://github.com/w212444150/TerraModel_WarehouseCyberSec.git
+git clone https://github.com/YOUR-USERNAME/TerraModel_WarehouseCyberSec.git
 cd TerraModel_WarehouseCyberSec
 make setup
 make all        # data + baselines + eda
@@ -141,7 +141,7 @@ Phase 03 (Weeks 7-9):
 Phase 04 (Weeks 10-12):
 - Orchestrator FastAPI service with ingest, correlate, retrieve endpoints
 - Streamlit operator dashboard with ATT&CK heatmap
-- Red team dry run (Brandon attacks, Cesar defends; then swap)
+- Red team dry run (team members rotate attacker and defender roles across passes)
 - Final deliverable: code, docs, deck, 10-minute demo video
 
 ## 8. Sources

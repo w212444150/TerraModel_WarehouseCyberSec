@@ -30,26 +30,37 @@ Grade weight: 15% (Trained Model with Evaluation Report)
 - **Primary (grading preview)**: [docs/TerraModel_Phase03_Deliverable.pdf](docs/TerraModel_Phase03_Deliverable.pdf) - PDF rendering of the same content
 - Supporting: [docs/phase03-model-report.md](docs/phase03-model-report.md) - full model report
 - Supporting: [docs/phase03-limitation-fixes.md](docs/phase03-limitation-fixes.md) - how we fixed the four honest limitations
-- Reproducibility: `make phase03 && make phase03-fixes && make test` writes every artifact.
+- Reproducibility: `make dl && make test` builds the data, trains both neural nets and the KEV ranker, runs the orchestrator, and runs the suite.
 
 Covers: supervised Agent 1 (XGBoost), Agent 2 (Logistic Regression with real CISA KEV labels), Agent 3 (Random Forest), orchestrator with ATT&CK plus NIST CSF 2.0 plus IEC 62443-3-3 plus NIST SP 800-82 Rev. 3 plus MITRE D3FEND framework mapping, SHAP interpretability, PR curves, confusion matrices, experiment tracking, 16 pytest cases.
 
 Live run evidence: on October 29, 2026, the Google Colab run of this pipeline pulled 1,764 real actively-exploited CVEs from the live CISA KEV feed.
 
-## Phase 04 - Final Delivery (Weeks 11 to 12, planned)
+## Phase 04 - Application, Integration, Deployment (Weeks 11 to 13)
 
-Grade weight: TBD
+Grade weight: final project delivery
 
-Planned deliverables: FastAPI orchestrator service, Streamlit operator dashboard, PyTorch LSTM for Agent 1 upgrade, real HAI data integration, red team dry run, 10-minute scripted demo video, final deck.
+- **Primary (upload to Canvas)**: [docs/TerraModel_Phase04_Deliverable.docx](docs/TerraModel_Phase04_Deliverable.docx) - Word format
+- **Primary (grading preview)**: [docs/TerraModel_Phase04_Deliverable.pdf](docs/TerraModel_Phase04_Deliverable.pdf)
+- Architecture: [docs/architecture.md](docs/architecture.md) - component diagram and the step-by-step input / process / deliver flow
+- Operator guide: [docs/operator-guide.md](docs/operator-guide.md)
+- Demonstration script: [docs/phase04-demo-script.md](docs/phase04-demo-script.md) - ten-minute walkthrough with exact commands
+- Bug log and performance work: [docs/phase04-bugs-and-fixes.md](docs/phase04-bugs-and-fixes.md)
+- Rubric map: [docs/phase04-rubric-compliance.md](docs/phase04-rubric-compliance.md)
+- Reproducibility: `make phase04` trains, runs 37 tests, benchmarks the API, and replays every ATT&CK technique on fresh data. `make ui` opens the dashboard. `docker compose up --build` deploys API plus dashboard.
+- Evidence: `reports/phase04/load_test.json`, `reports/phase04/red_team_dryrun.json`, `reports/phase04/red_team_threshold_sweep.png`
+- Packaged release: `make package` -> `dist/TerraModel_Phase04_<date>_<commit>.zip` with SHA-256 manifest
+
+Covers: Week 11 (Streamlit UI, FastAPI with 12 endpoints, shared detection engine, SQLite store with operator feedback, modular components), Week 12 (end-to-end integration, unit + integration + system tests, latency optimization with p99 164 ms, ten logged bugs with fixes, operator feedback loop), Week 13 (Docker image and Compose, CI that builds and smoke-tests the container, full documentation set, scripted demo, packaged deliverables).
 
 ## Repository and verification
 
 - Repository: https://github.com/w212444150/TerraModel_WarehouseCyberSec
-- Latest Phase 03 commit at submission: `e4c9bea`
-- Random seed: 42 (pinned in `config.yaml`)
+- Deep-learning operational path (Capstone): `make dl` trains the Agent 1 and Agent 3 neural nets and the KEV ranker, then runs the orchestrator.
+- Random seed: `null` in `config.yaml`, so every run reports fresh numbers. Set an integer to reproduce one run.
 - CI: GitHub Actions runs full pipeline + tests on every push to main
 
 ## Team
 
-- Robert B. Thompson (Brandon) - co-lead
-- Cesar Noriega - co-lead
+- Robert Thompson (Brandon) - Team Lead
+- Cesar Noriega - Co-lead

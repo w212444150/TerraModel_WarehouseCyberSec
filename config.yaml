@@ -1,4 +1,6 @@
-seed: 42
+# seed: null means every run draws fresh randomness, so data, splits, and
+# training produce new numbers each cycle. Set an integer to reproduce a run.
+seed: null
 paths:
   raw_dir: data/raw
   processed_dir: data/processed

@@ -1,0 +1,36 @@
+# TerraModel two-service deployment (Week 13).
+#   docker compose up --build
+#   API:       http://localhost:8000/docs
+#   Dashboard: http://localhost:8501
+# Both containers share one SQLite volume so the dashboard reads the alerts the API writes.
+services:
+  api:
+    build: .
+    image: terramodel:latest
+    command: ["api"]
+    ports: ["8000:8000"]
+    environment:
+      TERRAMODEL_DB: /data/terramodel.db
+    volumes:
+      - terramodel-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if b'ok' in urllib.request.urlopen('http://localhost:8000/health').read() else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    image: terramodel:latest
+    command: ["streamlit"]
+    ports: ["8501:8501"]
+    environment:
+      TERRAMODEL_API: http://api:8000
+      TERRAMODEL_DB: /data/terramodel.db
+    volumes:
+      - terramodel-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  terramodel-data:

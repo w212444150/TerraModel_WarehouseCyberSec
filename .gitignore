@@ -48,3 +48,11 @@ reports/*.html
 
 # Notebooks
 .ipynb_checkpoints/
+
+# Keras models (regenerate from code)
+models/*.keras
+
+# Phase 04 runtime state
+data/*.db
+reports/phase04/*.db
+dist/
