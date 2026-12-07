@@ -81,6 +81,10 @@ make red-team
 
 Read the console: per-technique detection rate, windows to first alert, false-positive rate on clean traffic, best threshold. Open `reports/phase04/red_team_threshold_sweep.png`. Say: "Agent 3 catches 70 to 80 percent of robot-side attacks within the first window. Agent 1 is honest about what network data cannot see."
 
+## Optional, if time allows: controlled attack bench (Cesar)
+
+Open `notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb` in Colab (outputs are saved, so no run is needed on stage). Scroll to Part 4, set Agent 1, sudden DoS, intensity high, press RUN SIMULATION. Say: "The API and dashboard test the detectors on random held-out windows. This bench lets a tester choose exactly when an attack starts, how hard it hits, and what threshold the detector uses, and reports precision, recall, false-positive rate, miss rate, and detection delay."
+
 ## Minute 8 to 9: testing and deployment (Cesar)
 
 ```bash

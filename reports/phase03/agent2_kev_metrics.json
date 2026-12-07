@@ -6,9 +6,9 @@
   "n_kev_matches_positive": 16,
   "positive_rate": 0.64,
   "cv_folds": 3,
-  "cv_roc_auc_mean": 0.6629629629629631,
-  "cv_roc_auc_std": 0.09177416069158419,
-  "cv_pr_auc_mean": 0.828042328042328,
+  "cv_roc_auc_mean": 0.7000000000000001,
+  "cv_roc_auc_std": 0.12472191289246469,
+  "cv_pr_auc_mean": 0.8064814814814815,
   "precision_at_top_k": 1.0,
   "top_k": 10,
   "learned_coefficients": {

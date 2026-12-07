@@ -1,39 +1,39 @@
 {
-  "timestamp": 1795881608.3146257,
+  "timestamp": 1796659024.0467346,
   "agents": {
     "agent1": {
       "single_window_no_persist": {
         "requests": 100,
         "windows_per_request": 1,
         "persist": false,
-        "p50_ms": 64.94,
-        "p95_ms": 81.66,
-        "p99_ms": 90.52,
-        "mean_ms": 66.82,
-        "requests_per_s": 14.97,
-        "windows_per_s": 15.0
+        "p50_ms": 43.2,
+        "p95_ms": 72.52,
+        "p99_ms": 81.15,
+        "mean_ms": 49.33,
+        "requests_per_s": 20.27,
+        "windows_per_s": 20.3
       },
       "single_window_persist": {
         "requests": 100,
         "windows_per_request": 1,
         "persist": true,
-        "p50_ms": 68.67,
-        "p95_ms": 88.79,
-        "p99_ms": 95.17,
-        "mean_ms": 71.67,
-        "requests_per_s": 13.95,
-        "windows_per_s": 14.0
+        "p50_ms": 46.27,
+        "p95_ms": 64.91,
+        "p99_ms": 77.5,
+        "mean_ms": 48.59,
+        "requests_per_s": 20.58,
+        "windows_per_s": 20.6
       },
       "batch_50_persist": {
         "requests": 20,
         "windows_per_request": 50,
         "persist": true,
-        "p50_ms": 76.91,
-        "p95_ms": 132.72,
-        "p99_ms": 163.94,
-        "mean_ms": 86.16,
-        "requests_per_s": 11.61,
-        "windows_per_s": 580.3
+        "p50_ms": 64.7,
+        "p95_ms": 90.95,
+        "p99_ms": 120.97,
+        "mean_ms": 66.73,
+        "requests_per_s": 14.99,
+        "windows_per_s": 749.3
       }
     },
     "agent3": {
@@ -41,38 +41,38 @@
         "requests": 100,
         "windows_per_request": 1,
         "persist": false,
-        "p50_ms": 71.66,
-        "p95_ms": 98.45,
-        "p99_ms": 114.11,
-        "mean_ms": 74.91,
-        "requests_per_s": 13.35,
-        "windows_per_s": 13.3
+        "p50_ms": 44.07,
+        "p95_ms": 64.22,
+        "p99_ms": 78.92,
+        "mean_ms": 48.26,
+        "requests_per_s": 20.72,
+        "windows_per_s": 20.7
       },
       "single_window_persist": {
         "requests": 100,
         "windows_per_request": 1,
         "persist": true,
-        "p50_ms": 69.73,
-        "p95_ms": 85.63,
-        "p99_ms": 98.74,
-        "mean_ms": 71.8,
-        "requests_per_s": 13.93,
-        "windows_per_s": 13.9
+        "p50_ms": 54.82,
+        "p95_ms": 71.65,
+        "p99_ms": 87.1,
+        "mean_ms": 56.61,
+        "requests_per_s": 17.66,
+        "windows_per_s": 17.7
       },
       "batch_50_persist": {
         "requests": 20,
         "windows_per_request": 50,
         "persist": true,
-        "p50_ms": 75.38,
-        "p95_ms": 133.03,
-        "p99_ms": 139.8,
-        "mean_ms": 80.81,
-        "requests_per_s": 12.37,
-        "windows_per_s": 618.7
+        "p50_ms": 54.74,
+        "p95_ms": 74.84,
+        "p99_ms": 115.81,
+        "mean_ms": 60.74,
+        "requests_per_s": 16.46,
+        "windows_per_s": 823.2
       }
     }
   },
   "budget_ms": 1000,
   "within_budget": true,
-  "worst_p99_ms": 163.94
+  "worst_p99_ms": 120.97
 }

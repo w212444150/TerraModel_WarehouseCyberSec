@@ -19,22 +19,22 @@
     "pkt_count_deviation"
   ],
   "n_features": 15,
-  "epochs_trained": 47,
+  "epochs_trained": 36,
   "note": "Seed is unpinned, so these numbers change every run. Agent 1 uses network features only. PLC-only attacks (T0836, T0832) stay network-invisible, so recall is honestly capped instead of a fake near-1.0.",
   "test_metrics": {
-    "f1": 0.44155844155844154,
-    "precision": 0.664804469273743,
-    "recall": 0.33055555555555555,
-    "pr_auc": 0.6623073053921111,
-    "roc_auc": 0.5849151234567901,
+    "f1": 0.4029038112522686,
+    "precision": 0.581151832460733,
+    "recall": 0.30833333333333335,
+    "pr_auc": 0.6005073633089718,
+    "roc_auc": 0.5445293209876543,
     "confusion_matrix": [
       [
-        300,
-        60
+        280,
+        80
       ],
       [
-        241,
-        119
+        249,
+        111
       ]
     ],
     "threshold": 0.5

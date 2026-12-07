@@ -24,10 +24,10 @@ Each row names the requirement from the course outline, where it is satisfied in
 | Integrate all components | Engine -> API -> SQLite -> dashboard; Docker Compose wires API and dashboard on a shared volume; dashboard falls back to in-process engine when no API is configured | `tests/test_e2e.py` |
 | Unit testing | `tests/test_pipeline.py`, `tests/test_phase03*.py`, `tests/test_multi_seed.py`, `tests/test_week10.py`, `tests/test_db.py` | `make test` |
 | Integration testing | `tests/test_api.py`: 10 tests over the live app with a temporary database (fresh data per call, seed reproducibility, clean-traffic FPR bound, attack detection bound, feedback and status flow, 404 and 422 handling) | `make test` |
-| System testing | `tests/test_e2e.py`: every technique for both agents through the API into the database and back; `scripts/red_team_dryrun.py`: replay with threshold sweep | `make test`, `make red-team` |
+| System testing | `tests/test_e2e.py`: every technique for both agents through the API into the database and back; `scripts/red_team_dryrun.py`: replay with threshold sweep; `notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb`: 53-cell controlled-scenario bench (gradual vs sudden DoS, T0855 unauthorized commands, detection delay, threshold sensitivity, reproducibility audit) | `make test`, `make red-team`, Colab |
 | Performance optimization | Singleton model load, cached dashboard backend, batch inference, one transaction per run; benchmark p50 65 to 77 ms, p99 164 ms against a 1000 ms per-window budget | `make load-test`, `reports/phase04/load_test.json` |
 | Bug fixing | Ten items with symptom, root cause, fix, verification, status | `docs/phase04-bugs-and-fixes.md` |
-| User testing | Operator feedback loop (true positive / false positive / unsure) persisted and aggregated; demo script includes the operator walkthrough | Alert Feed tab, `GET /metrics` |
+| User testing | Operator feedback loop (true positive / false positive / unsure) persisted and aggregated; demo script includes the operator walkthrough; interactive ipywidgets interface in the Dynamic Attack Simulation notebook lets a tester configure agent, attack type, duration, start and end, intensity, seed, and threshold, then run a new scenario without touching code | Alert Feed tab, `GET /metrics`, notebook Part 4 |
 | Troubleshooting sessions / team problem-solving / integration support | Captured as bug log entries 1 to 10 | `docs/phase04-bugs-and-fixes.md` |
 
 ## Week 13: Deployment Preparation

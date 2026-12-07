@@ -11,22 +11,22 @@
     "cmd_entropy"
   ],
   "n_features": 7,
-  "epochs_trained": 108,
+  "epochs_trained": 120,
   "note": "Seed is unpinned, so these numbers change every run.",
   "test_metrics": {
-    "f1": 0.7480423767848917,
-    "precision": 0.7442713107241063,
-    "recall": 0.7518518518518519,
-    "pr_auc": 0.8332084665424129,
-    "roc_auc": 0.8406009945130317,
+    "f1": 0.813037573562698,
+    "precision": 0.7953941541186891,
+    "recall": 0.8314814814814815,
+    "pr_auc": 0.897435278796411,
+    "roc_auc": 0.9004050925925925,
     "confusion_matrix": [
       [
-        801,
-        279
+        849,
+        231
       ],
       [
-        268,
-        812
+        182,
+        898
       ]
     ],
     "threshold": 0.5

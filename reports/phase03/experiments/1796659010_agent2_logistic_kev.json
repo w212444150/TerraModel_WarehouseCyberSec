@@ -1,0 +1,25 @@
+{
+  "name": "agent2_logistic_kev",
+  "started_at": 1796659010.688641,
+  "duration_s": 0.0,
+  "params": {
+    "model": "LogisticRegression",
+    "label": "is_kev_match",
+    "n_advisories": 25,
+    "n_positive": 16,
+    "cvss_norm": 0.9941470795281632,
+    "exposure_hint": -0.07814043023346907,
+    "age_score": 0.0,
+    "asset_is_plc": 0.33313387924467786,
+    "asset_is_hmi": 0.1636257848287692,
+    "asset_is_robot_controller": 1.0430033693113736,
+    "asset_is_network_switch": 0.1264515095213715,
+    "asset_is_engineering_workstation": -0.34921923980748126
+  },
+  "metrics": {
+    "cv_roc_auc_mean": 0.7000000000000001,
+    "cv_pr_auc_mean": 0.8064814814814815,
+    "precision_at_top_k": 1.0
+  },
+  "artifacts": []
+}

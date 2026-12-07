@@ -270,6 +270,27 @@ def main():
               "fixed; two are honest open limitations (Agent 1 cannot see PLC-only techniques from network data; the ATT&CK "
               "technique label comes from feature rules and is reliable for volume attacks but not for the others). User testing "
               "is the operator feedback loop: verdicts persist, move alerts to acknowledged, and roll up on the Overview tab.")
+    heading(doc, "Controlled attack bench (system and user testing in Colab)", 2)
+    para(doc, "notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb is a 53-cell Colab notebook that tests the Phase 03 tree "
+              "detectors under operator-chosen conditions instead of random held-out draws. It clones the repository, generates "
+              "baseline network and robot telemetry with the project's own generators, injects time-bounded attacks (gradual and "
+              "sudden denial of service against Agent 1; T0855 unauthorized robot commands against Agent 3), keeps the "
+              "attack-active ground truth out of the model inputs, and reports precision, recall, F1, false-positive rate, miss "
+              "rate, simulated detection delay, confusion matrices, and threshold sensitivity. Part 4 is an ipywidgets interface: "
+              "a tester picks the agent, attack type, duration, start and end, intensity, seed, and threshold, presses Run "
+              "Simulation, and gets a fresh scenario scored without editing code. The notebook pins the training seed to 42 for "
+              "its own run so the detectors under test stay fixed while scenarios change; the live system keeps the seed unpinned. "
+              "It ships with executed outputs, and I re-ran it end to end from a fresh clone before this submission with zero cell "
+              "errors and results identical to the saved outputs.")
+    table(doc, ["Scenario", "Agent", "Result at threshold 0.50"], [
+        ["Gradual DoS, 20 s, attack s 5 to 14", "Agent 1 XGBoost", "TP 4, FN 6, FP 1, TN 9; precision 80%, recall 40%, F1 53%, first detection 1 s after onset"],
+        ["Extended gradual DoS, 120 s, 40 attack s", "Agent 1 XGBoost", "TP 15, FN 25, FP 16, TN 64; precision 48%, recall 38%, F1 42%, FPR 20%"],
+        ["T0855 unauthorized command, Robot 0 only, s 2 to 4", "Agent 3 Random Forest", "TP 2, FN 0, FP 6, TN 2; recall 100%, precision 25%, F1 40%; threshold sweep shows the precision and recall trade-off"],
+    ], widths=[2.2, 1.3, 3.0])
+    para(doc, "These controlled numbers are lower than the held-out metrics in section 6 because the bench deliberately uses "
+              "attacks the training generator never produced (slow ramps, single-robot injection) and tiny windows where one "
+              "prediction moves a metric by ten or more points. That is the point of the bench: it shows where the detectors "
+              "break, which the random held-out split cannot.")
 
     # ---- 5. Week 13 ----
     heading(doc, "5. Week 13: Deployment Preparation")

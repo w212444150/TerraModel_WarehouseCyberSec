@@ -47,6 +47,7 @@ Grade weight: final project delivery
 - Demonstration script: [docs/phase04-demo-script.md](docs/phase04-demo-script.md) - ten-minute walkthrough with exact commands
 - Bug log and performance work: [docs/phase04-bugs-and-fixes.md](docs/phase04-bugs-and-fixes.md)
 - Rubric map: [docs/phase04-rubric-compliance.md](docs/phase04-rubric-compliance.md)
+- Colab notebooks: [notebooks/Capstone_TerraModel.ipynb](notebooks/Capstone_TerraModel.ipynb) (full Phase 04 chain) and [notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb](notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb) (controlled attack scenarios with an interactive testing interface; executed outputs included)
 - Reproducibility: `make phase04` trains, runs 37 tests, benchmarks the API, and replays every ATT&CK technique on fresh data. `make ui` opens the dashboard. `docker compose up --build` deploys API plus dashboard.
 - Evidence: `reports/phase04/load_test.json`, `reports/phase04/red_team_dryrun.json`, `reports/phase04/red_team_threshold_sweep.png`
 - Packaged release: `make package` -> `dist/TerraModel_Phase04_<date>_<commit>.zip` with SHA-256 manifest
