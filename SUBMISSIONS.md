@@ -52,7 +52,7 @@ Grade weight: final project delivery
 - Evidence: `reports/phase04/load_test.json`, `reports/phase04/red_team_dryrun.json`, `reports/phase04/red_team_threshold_sweep.png`
 - Packaged release: `make package` -> `dist/TerraModel_Phase04_<date>_<commit>.zip` with SHA-256 manifest
 
-Covers: Week 11 (Streamlit UI, FastAPI with 12 endpoints, shared detection engine, SQLite store with operator feedback, modular components), Week 12 (end-to-end integration, unit + integration + system tests, latency optimization with p99 164 ms, ten logged bugs with fixes, operator feedback loop), Week 13 (Docker image and Compose, CI that builds and smoke-tests the container, full documentation set, scripted demo, packaged deliverables).
+Covers: Week 11 (Streamlit UI, FastAPI with 12 endpoints, shared detection engine, SQLite store with operator feedback, modular components), Week 12 (end-to-end integration, unit + integration + system tests, latency optimization with worst p99 121 ms, ten logged bugs with fixes, operator feedback loop), Week 13 (Docker image and Compose, CI that builds and smoke-tests the container, full documentation set, scripted demo, packaged deliverables).
 
 ## Repository and verification
 

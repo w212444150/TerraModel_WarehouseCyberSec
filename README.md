@@ -13,7 +13,7 @@ Start here. Each row below links to the full submission for one phase.
 | Phase 01 | 1-3 | [Initial Advance (slide deck)](docs/phase01-initial-advance.pptx) | [Phase 01 markdown](docs/phase01-initial-advance.md) |
 | Phase 02 | 4-6 | [Phase 02 Data Report](docs/phase02-data-report.md) | - |
 | Phase 03 | 7-10 | **[Phase 03 Deliverable (Word)](docs/TerraModel_Phase03_Deliverable.docx)** or [PDF](docs/TerraModel_Phase03_Deliverable.pdf) | [Model Report](docs/phase03-model-report.md), [Limitation Fixes](docs/phase03-limitation-fixes.md) |
-| Phase 04 | 11-13 | **[Phase 04 Deliverable (Word)](docs/TerraModel_Phase04_Deliverable.docx)** or [PDF](docs/TerraModel_Phase04_Deliverable.pdf) | [Architecture](docs/architecture.md), [Operator Guide](docs/operator-guide.md), [Demo Script](docs/phase04-demo-script.md), [Bug Log](docs/phase04-bugs-and-fixes.md), [Rubric Map](docs/phase04-rubric-compliance.md) |
+| Phase 04 | 11-13 | **[Phase 04 Deliverable (Word)](docs/TerraModel_Phase04_Deliverable.docx)** or [PDF](docs/TerraModel_Phase04_Deliverable.pdf) | [Architecture](docs/architecture.md), [Operator Guide](docs/operator-guide.md), [Demo Script](docs/phase04-demo-script.md), [Bug Log](docs/phase04-bugs-and-fixes.md), [Rubric Map](docs/phase04-rubric-compliance.md), [Final presentation (PowerPoint)](docs/presentation/TerraModel_Final_Presentation.pptx), [Final presentation (PDF)](docs/presentation/TerraModel_Final_Presentation.pdf) |
 
 ### Run everything (Phase 04, about 4 minutes on a laptop)
 
@@ -44,7 +44,7 @@ Google Colab (recommended for graders): open [`notebooks/Capstone_TerraModel.ipy
 | 12 | Integration | engine -> API -> SQLite -> dashboard, Docker Compose wiring | `tests/test_e2e.py` |
 | 12 | System testing (controlled scenarios) | Dynamic Attack Simulation and Evaluation Module: gradual and sudden DoS against Agent 1, T0855 unauthorized commands against Agent 3, with precision, recall, F1, FPR, miss rate, detection delay, threshold sweeps | `notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb` |
 | 12 | Unit / integration / system tests | 37 pytest cases across `tests/` | `make test` |
-| 12 | Performance | singleton model load, batch inference, one transaction per run; p99 164 ms vs 1000 ms budget | `make load-test` |
+| 12 | Performance | singleton model load, batch inference, one transaction per run; worst p99 121 ms vs 1000 ms budget (Dec 7 run) | `make load-test` |
 | 12 | Bug fixing | 10 logged items with root cause, fix, verification | `docs/phase04-bugs-and-fixes.md` |
 | 12 | User testing | operator feedback loop on the dashboard, verdicts persisted; interactive attack bench in `notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb` (operator sets agent, attack type, timing, intensity, seed, threshold) | Alert Feed tab, Colab |
 | 13 | Deployment environment | `Dockerfile`, `docker-compose.yml`, GitHub Actions builds and smoke-tests the image | `.github/workflows/ci.yml` |

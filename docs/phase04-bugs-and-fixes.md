@@ -27,4 +27,4 @@ Every item below surfaced while integrating and testing the application layer. E
 | SQLite writes | one commit per alert | one transaction per run, `executemany` for alerts |
 | Dashboard | model reload on every click | cached backend, 200 to 300 ms per 40-window detection |
 
-Benchmark: `make load-test`. Worst p99 across both agents and all request shapes: 164 ms, inside the 1000 ms per-window budget.
+Benchmark: `make load-test`. Worst p99 across both agents and all request shapes: 121 ms on the Dec 7 run (164 ms on an earlier run), inside the 1000 ms per-window budget.

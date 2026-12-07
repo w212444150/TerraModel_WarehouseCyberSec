@@ -89,7 +89,7 @@ Open `notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb` in Colab (outputs ar
 
 ```bash
 make test                # 37 unit, integration, and system tests
-make load-test           # p99 164 ms against a 1000 ms budget
+make load-test           # worst p99 about 120 ms against a 1000 ms budget
 ```
 
 Show `.github/workflows/ci.yml` and the green run on GitHub: train, test, benchmark, red team, Docker build, container smoke test. Show `docker-compose.yml`: `docker compose up --build` gives API plus dashboard with a shared database.
