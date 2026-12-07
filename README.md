@@ -4,9 +4,8 @@ Team TerraModel: **Robert B. Thompson** (Co-lead), **Cesar Noriega** (Co-lead). 
 
 Multi-agent AI system for detecting cyber threats against robots, PLCs, and industrial sensors in an automated warehouse environment. Three detection agents feed an orchestrator that tags findings with real MITRE ATT&CK for ICS technique IDs and defensive controls from NIST CSF 2.0, IEC 62443, NIST SP 800-82 Rev. 3, and MITRE D3FEND.
 
-## For graders and reviewers
 
-Start here. Each row below links to the full submission for one phase.
+Each row below links to the full submission for one phase.
 
 | Phase | Weeks | Primary Deliverable | Supporting Documents |
 |---|---|---|---|
@@ -15,7 +14,7 @@ Start here. Each row below links to the full submission for one phase.
 | Phase 03 | 7-10 | **[Phase 03 Deliverable (Word)](docs/TerraModel_Phase03_Deliverable.docx)** or [PDF](docs/TerraModel_Phase03_Deliverable.pdf) | [Model Report](docs/phase03-model-report.md), [Limitation Fixes](docs/phase03-limitation-fixes.md) |
 | Phase 04 | 11-13 | **[Phase 04 Deliverable (Word)](docs/TerraModel_Phase04_Deliverable.docx)** or [PDF](docs/TerraModel_Phase04_Deliverable.pdf) | [Architecture](docs/architecture.md), [Operator Guide](docs/operator-guide.md), [Demo Script](docs/phase04-demo-script.md), [Bug Log](docs/phase04-bugs-and-fixes.md), [Rubric Map](docs/phase04-rubric-compliance.md), [Final presentation (PowerPoint)](docs/presentation/TerraModel_Final_Presentation.pptx), [Final presentation (PDF)](docs/presentation/TerraModel_Final_Presentation.pdf) |
 
-### Run everything (Phase 04, about 4 minutes on a laptop)
+
 
 ```bash
 git clone https://github.com/w212444150/TerraModel_WarehouseCyberSec.git
