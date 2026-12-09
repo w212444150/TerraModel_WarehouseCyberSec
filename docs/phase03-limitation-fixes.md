@@ -53,7 +53,7 @@ The target label `is_ot_critical` was derived from `asset_type`, which was also 
 These weights are honest. CVSS carries the strongest signal, which matches the real CISA KEV composition.
 
 ### Honest sandbox limitation
-In our build sandbox CISA KEV is HTTP 403. We ship a 20-entry representative fallback for sandbox runs. On Brandon's Colab the live fetch returns 1,200+ entries and the learned coefficients and CV scores sharpen further.
+In our build sandbox CISA KEV is HTTP 403. We ship a 20-entry representative fallback for sandbox runs. On Brandon's Colab the live fetch returns 1,500+ entries and the learned coefficients and CV scores sharpen further.
 
 ## Limitation 3: Synthetic data ceiling
 
@@ -90,7 +90,7 @@ Then `pipeline/clean.py`, `pipeline/features.py`, and `make phase03` run against
 Build sandbox blocked `cisa.gov` so the Agent 2 training dataset was limited to the bundled 25-advisory fallback.
 
 ### Fix
-Already addressed by Limitation 2's KEV catalog fix. On Brandon's Colab the KEV live fetch returns 1,200+ real entries and the CISA ICS advisory feed returns thousands. Code requires no change.
+Already addressed by Limitation 2's KEV catalog fix. On Brandon's Colab the KEV live fetch returns 1,500+ real entries and the CISA ICS advisory feed returns thousands. Code requires no change.
 
 ## Reproduce every fix
 

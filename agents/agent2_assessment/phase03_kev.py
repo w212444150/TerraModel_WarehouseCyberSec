@@ -150,7 +150,7 @@ def main():
         "honest_note": (
             "In the sandbox the CISA live KEV endpoint is blocked, so the fallback "
             "sample (20 entries) is used, producing a small positive set. On a real "
-            "network (Colab, lab, home machine) the live catalog returns 1,200+ "
+            "network (Colab, lab, home machine) the live catalog returns 1,500+ "
             "entries and the join yields a much richer label set. The learned "
             "coefficients and the training routine do not change."
         ),

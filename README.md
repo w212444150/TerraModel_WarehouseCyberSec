@@ -29,7 +29,7 @@ Docker: `docker compose up --build` starts the API and the dashboard with a shar
 
 The seed in `config.yaml` is `null`, so every run draws fresh randomness. Data, splits, and network weights change each cycle, and the reported numbers move with them. Nothing is cached or pinned to a lucky run. Rerun `make dl` twice and the metrics differ, which is the honest signal that the pipeline actually trains instead of printing stored numbers.
 
-Google Colab (recommended for graders): open [`notebooks/Capstone_TerraModel.ipynb`](notebooks/Capstone_TerraModel.ipynb) and run all. For operator-configured attack scenarios with an interactive interface, open [`notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb`](notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb). The live CISA KEV catalog returns 1,700+ real entries on Colab.
+Google Colab (recommended for graders): open [`notebooks/Capstone_TerraModel.ipynb`](notebooks/Capstone_TerraModel.ipynb) and run all. For operator-configured attack scenarios with an interactive interface, open [`notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb`](notebooks/TerraModel_Dynamic_Attack_Simulation.ipynb). The live CISA KEV catalog returns 1,500+ real entries on Colab.
 
 ## Phase 04 application layer (Weeks 11-13)
 

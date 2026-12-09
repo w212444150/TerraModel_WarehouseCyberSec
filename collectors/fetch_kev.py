@@ -25,7 +25,7 @@ LIVE_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulne
 
 # Representative ICS-relevant KEV entries. Vendors and products chosen to match
 # the fallback CISA advisory sample so the join produces real coverage.
-# Full live catalog has 1200+ entries; this fallback is a safety net only.
+# Full live catalog has 1,500+ entries; this fallback is a safety net only.
 FALLBACK_KEV = {
     "catalogVersion": "fallback-sample-2025",
     "dateReleased": "2025-04-15T00:00:00.000Z",
